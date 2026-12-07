@@ -74,13 +74,18 @@
       border-color: var(--accent);
     }
 
-    h2 { font-size: 1.1rem; }
-    h3 { font-size: 1rem; }
+    h2 {
+      font-size: 1.1rem;
+    }
+
+    h3 {
+      font-size: 1rem;
+    }
 
     .heading {
       display: flex;
       justify-content: space-between;
-      align-items: flex-start;
+      align-items: center;
       gap: 12px;
     }
 
@@ -193,6 +198,7 @@
     }
 
     textarea.field {
+      min-height: 70px;
       resize: vertical;
     }
 
@@ -200,6 +206,18 @@
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 8px;
+    }
+
+    .icon-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 38px;
+      height: 38px;
+      padding: 0;
+      font-size: 1.15rem;
+      line-height: 1;
+      flex-shrink: 0;
     }
 
     .mood-options {
@@ -282,17 +300,6 @@
       max-width: 170px;
     }
 
-    .icon-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 36px;
-      height: 36px;
-      padding: 0;
-      font-size: 1.15rem;
-      line-height: 1;
-    }
-
     .remove-btn {
       color: var(--danger);
     }
@@ -316,12 +323,8 @@
       font-weight: 700;
     }
 
-    .fold-box .fold-content {
+    .fold-content {
       margin-top: 10px;
-    }
-
-    .fold-box textarea {
-      min-height: 70px;
     }
 
     .set-builder {
@@ -588,7 +591,12 @@
           <span id="last-exercises"></span>
         </p>
 
-        <p class="muted" id="last-wellbeing" style="margin-top:8px;"></p>
+        <p
+          class="muted"
+          id="last-wellbeing"
+          style="margin-top:8px;"
+        ></p>
+
         <div id="last-comparison"></div>
       </div>
     </section>
@@ -612,7 +620,11 @@
       </button>
 
       <div class="backup-actions">
-        <button type="button" class="btn btn-outline" onclick="exportBackup()">
+        <button
+          type="button"
+          class="btn btn-outline"
+          onclick="exportBackup()"
+        >
           Backup exportieren
         </button>
 
@@ -636,63 +648,102 @@
       <div class="history-list" id="history-list" hidden></div>
     </section>
 
-    <!-- Vor dem Training -->
+    <!-- Körper & Geist -->
     <section class="card">
-      <h2>Vor dem Training</h2>
+      <div class="heading">
+        <h2>Körper &amp; Geist</h2>
 
-      <p class="muted" style="margin:8px 0 12px;">
-        Wie fühlst du dich heute? Die Angaben sind freiwillig.
-      </p>
-
-      <label for="body-weight" class="muted">
-        Körpergewicht in kg
-      </label>
-
-      <input
-        type="number"
-        id="body-weight"
-        class="field"
-        style="margin:6px 0 12px;"
-        min="0"
-        step="any"
-        inputmode="decimal"
-        placeholder="Zum Beispiel 75,5"
-        oninput="updateBodyWeight(this.value)"
-      >
-
-      <p class="muted" style="margin-bottom:8px;">
-        Wie fühlst du dich?
-      </p>
-
-      <div
-        class="mood-options"
-        role="group"
-        aria-label="Befinden vor dem Training"
-      >
-        <button type="button" class="mood-btn" data-mood="1"
-          onclick="selectMood(1)" aria-label="Sehr schlecht"
-          aria-pressed="false">😫</button>
-
-        <button type="button" class="mood-btn" data-mood="2"
-          onclick="selectMood(2)" aria-label="Nicht so gut"
-          aria-pressed="false">😕</button>
-
-        <button type="button" class="mood-btn" data-mood="3"
-          onclick="selectMood(3)" aria-label="Neutral"
-          aria-pressed="false">😐</button>
-
-        <button type="button" class="mood-btn" data-mood="4"
-          onclick="selectMood(4)" aria-label="Gut"
-          aria-pressed="false">🙂</button>
-
-        <button type="button" class="mood-btn" data-mood="5"
-          onclick="selectMood(5)" aria-label="Sehr gut"
-          aria-pressed="false">😄</button>
+        <button
+          type="button"
+          class="btn-sm icon-btn"
+          id="body-mind-toggle"
+          aria-controls="body-mind-content"
+          aria-expanded="false"
+          aria-label="Körper und Geist aufklappen"
+          onclick="toggleBodyMind()"
+        >▸</button>
       </div>
 
-      <p id="mood-label" class="muted" style="margin-top:8px;">
-        Noch nichts ausgewählt
-      </p>
+      <div id="body-mind-content" hidden>
+        <p class="muted" style="margin:12px 0;">
+          Wie fühlst du dich heute? Die Angaben sind freiwillig.
+        </p>
+
+        <label for="body-weight" class="muted">
+          Körpergewicht in kg
+        </label>
+
+        <input
+          type="number"
+          id="body-weight"
+          class="field"
+          style="margin:6px 0 12px;"
+          min="0"
+          step="any"
+          inputmode="decimal"
+          placeholder="Zum Beispiel 75,5"
+          oninput="updateBodyWeight(this.value)"
+        >
+
+        <p class="muted" style="margin-bottom:8px;">
+          Wie fühlst du dich?
+        </p>
+
+        <div
+          class="mood-options"
+          role="group"
+          aria-label="Befinden vor dem Training"
+        >
+          <button
+            type="button"
+            class="mood-btn"
+            data-mood="1"
+            onclick="selectMood(1)"
+            aria-label="Sehr schlecht"
+            aria-pressed="false"
+          >😫</button>
+
+          <button
+            type="button"
+            class="mood-btn"
+            data-mood="2"
+            onclick="selectMood(2)"
+            aria-label="Nicht so gut"
+            aria-pressed="false"
+          >😕</button>
+
+          <button
+            type="button"
+            class="mood-btn"
+            data-mood="3"
+            onclick="selectMood(3)"
+            aria-label="Neutral"
+            aria-pressed="false"
+          >😐</button>
+
+          <button
+            type="button"
+            class="mood-btn"
+            data-mood="4"
+            onclick="selectMood(4)"
+            aria-label="Gut"
+            aria-pressed="false"
+          >🙂</button>
+
+          <button
+            type="button"
+            class="mood-btn"
+            data-mood="5"
+            onclick="selectMood(5)"
+            aria-label="Sehr gut"
+            aria-pressed="false"
+          >😄</button>
+        </div>
+
+        <p id="mood-label" class="muted" style="margin-top:8px;">
+          Noch nichts ausgewählt
+        </p>
+      </div>
     </section>
 
     <!-- Pausentimer -->
@@ -706,10 +757,16 @@
         <button type="button" class="btn-sm" onclick="addTimerTime(15)">
           +15s
         </button>
+
         <button type="button" class="btn-sm" onclick="addTimerTime(30)">
           +30s
         </button>
-        <button type="button" class="btn-sm btn-danger" onclick="stopTimer()">
+
+        <button
+          type="button"
+          class="btn-sm btn-danger"
+          onclick="stopTimer()"
+        >
           Stopp
         </button>
       </div>
@@ -725,7 +782,11 @@
         Den Vergleich findest du oben unter „Letzte Einheit“.
       </p>
 
-      <button type="button" class="btn btn-outline" onclick="closeSummary()">
+      <button
+        type="button"
+        class="btn btn-outline"
+        onclick="closeSummary()"
+      >
         Neues Workout starten
       </button>
     </section>
@@ -733,11 +794,19 @@
     <!-- Aktuelles Workout -->
     <div id="workout-list"></div>
 
-    <button type="button" class="btn btn-outline" onclick="openExerciseModal()">
+    <button
+      type="button"
+      class="btn btn-outline"
+      onclick="openExerciseModal()"
+    >
       + Übung hinzufügen
     </button>
 
-    <button type="button" class="btn btn-accent" onclick="finishWorkout()">
+    <button
+      type="button"
+      class="btn btn-accent"
+      onclick="finishWorkout()"
+    >
       Workout beenden &amp; auswerten
     </button>
   </main>
@@ -766,7 +835,11 @@
 
       <div class="modal-list" id="modal-list"></div>
 
-      <button type="button" class="btn btn-outline" onclick="closeExerciseModal()">
+      <button
+        type="button"
+        class="btn btn-outline"
+        onclick="closeExerciseModal()"
+      >
         Schließen
       </button>
     </div>
@@ -774,8 +847,13 @@
 
   <script>
     /*
-      Kraft:  w = Gewicht in kg, r = Wiederholungen
-      Cardio: w = Minuten,       r = Kilometer
+      Kraft:
+      w = Gewicht in kg
+      r = Wiederholungen
+
+      Cardio:
+      w = Minuten
+      r = Kilometer
     */
 
     const exerciseCatalog = [
@@ -872,46 +950,48 @@
       { id: 'ba7', name: 'Plank (Unterarmstütz)', cat: 'Bauch' }
     ];
 
-    /*
-      Für häufige Bewegungen gibt es konkrete Hinweise.
-      Für weitere Übungen werden allgemeine Hinweise je Kategorie angezeigt.
-    */
+    // Für einige Übungen gibt es spezielle Hinweise.
+    // Bei den anderen werden allgemeine Hinweise angezeigt.
     const exerciseTips = {
       warm1: 'Beginne langsam und erhöhe das Tempo schrittweise. Blick nach vorn, aufrecht gehen und die Sicherheitsvorrichtung des Laufbands benutzen.',
       warm2: 'Starte mit einem ruhigen Tempo und steigere es schrittweise. Achte auf einen gleichmäßigen Schritt und nutze die Sicherheitsvorrichtung.',
       warm3: 'Stelle den Sattel so ein, dass das Knie am tiefsten Punkt leicht gebeugt bleibt. Trete gleichmäßig und beginne mit geringem Widerstand.',
       warm4: 'Stehe aufrecht, halte die Füße auf den Pedalen und bewege Arme und Beine gleichmäßig. Beginne mit leichtem Widerstand.',
       warm5: 'Drücke zuerst mit den Beinen, führe dann den Oberkörper und die Arme mit. Kehre kontrolliert zurück und halte den Rücken stabil.',
-      warm6: 'Beginne langsam und halte den Oberkörper aufrecht. Nutze die Griffe bei Bedarf zur Balance, ohne dein Gewicht vollständig darauf abzustützen.',
+      warm6: 'Beginne langsam und halte den Oberkörper aufrecht. Nutze die Griffe bei Bedarf zur Balance.',
       warm7: 'Stelle den Sitz passend ein und bewege Arme und Beine gleichmäßig. Beginne locker und steigere die Intensität schrittweise.',
 
       b1: 'Füße stabil aufstellen und Schulterblätter auf der Bank halten. Die Stange kontrolliert absenken und ohne Abprallen drücken. Bei schweren Sätzen eine Sicherung nutzen.',
       b2: 'Sitz und Griffe passend einstellen. Rücken an der Lehne halten und die Griffe kontrolliert drücken und zurückführen.',
+
       r1: 'Aufrecht sitzen und die Stange kontrolliert Richtung obere Brust ziehen. Schultern nicht hochziehen und den Oberkörper nicht stark nach hinten werfen.',
       r2: 'Aufrecht sitzen, den Griff kontrolliert zur oberen Brust ziehen und langsam zurückführen. Nicht mit Schwung arbeiten.',
       r3: 'Sitz und Bruststütze einstellen. Brust an der Stütze halten und die Griffe kontrolliert zum Körper ziehen.',
       r5: 'Aufrecht sitzen, den Rumpf stabil halten und den Griff kontrolliert zum Körper ziehen. Nicht stark mit dem Oberkörper schwingen.',
       r7: 'Stange nah am Körper führen, Rumpf anspannen und aus Beinen und Hüfte aufrichten. Technik mit leichtem Gewicht oder einer Fachperson üben.',
       r8: 'Stand passend zur geführten Stangenbahn wählen. Rumpf stabil halten und die Bewegung kontrolliert aus Hüfte und Beinen ausführen.',
+
       be1: 'Rücken und Becken an der Lehne halten, Füße stabil aufsetzen und die Knie in Richtung der Fußspitzen führen. Nur so tief gehen, wie die Position stabil bleibt.',
       be2: 'Sitz passend einstellen. Rücken an der Lehne halten, Füße stabil aufsetzen und die Bewegung kontrolliert ausführen.',
       be12: 'Füße stabil aufstellen, Rumpf anspannen und Knie in Richtung der Fußspitzen führen. Nur so tief gehen, wie du stabil und schmerzfrei bleibst.',
       be13: 'Stand passend zur geführten Stangenbahn wählen. Rumpf stabil halten und die Bewegung kontrolliert ausführen.',
       be15: 'Knie leicht beugen, Hüfte nach hinten schieben und das Gewicht nah am Körper führen. Rücken stabil halten und kontrolliert aufrichten.',
+
       s5: 'Mit leichtem Gewicht beginnen. Arme kontrolliert seitlich anheben und absenken, ohne Schwung aus dem Oberkörper.',
       s6: 'Mit leichtem Widerstand beginnen und den Arm kontrolliert seitlich anheben. Den Oberkörper möglichst ruhig halten.',
       s7: 'Mit leichtem Gewicht beginnen. Arme kontrolliert seitlich anheben und absenken, ohne Schwung aus dem Oberkörper.',
+
       ba7: 'Unterarme unter den Schultern platzieren, Bauch und Gesäß anspannen und ruhig weiteratmen. Beende den Satz, bevor die Haltung deutlich nachgibt.'
     };
 
     const categoryTips = {
       Brust: 'Stelle Bank oder Gerät passend ein. Bewege das Gewicht kontrolliert und wähle einen schmerzfreien Bewegungsbereich. Vermeide Schwung.',
       Rücken: 'Halte den Rumpf stabil und bewege das Gewicht kontrolliert. Beginne leicht und vermeide starkes Schwungholen.',
-      Beine: 'Stelle das Gerät passend ein und achte auf einen stabilen Stand beziehungsweise Sitz. Bewege das Gewicht kontrolliert und bleibe im schmerzfreien Bereich.',
+      Beine: 'Stelle das Gerät passend ein und achte auf einen stabilen Stand beziehungsweise Sitz. Bewege das Gewicht kontrolliert.',
       Schultern: 'Beginne mit leichtem Gewicht und bewege die Arme kontrolliert. Vermeide Schwung und einen schmerzhaften Bewegungsbereich.',
-      Arme: 'Halte den Oberkörper möglichst ruhig und bewege das Gewicht kontrolliert. Vermeide Schwung und beginne mit einem passenden Gewicht.',
+      Arme: 'Halte den Oberkörper möglichst ruhig und bewege das Gewicht kontrolliert. Vermeide Schwung.',
       Bauch: 'Spanne den Rumpf an und atme ruhig weiter. Führe die Bewegung kontrolliert und ohne Schwung aus.',
-      Aufwärmen: 'Beginne mit niedriger Intensität und steigere dich schrittweise. Stelle das Gerät passend ein und achte auf eine gleichmäßige Bewegung.'
+      Aufwärmen: 'Beginne mit niedriger Intensität und steigere dich schrittweise. Stelle das Gerät passend ein.'
     };
 
     const KEYS = {
@@ -941,7 +1021,7 @@
     let timerInterval = null;
     let timerEndTime = null;
 
-    // Die Ansichtszustände gelten während der aktuellen Nutzung.
+    // Diese Ansichtszustände gelten während der aktuellen Nutzung.
     const collapsedExercises = new WeakMap();
     const openExerciseInfo = new WeakMap();
     const openExerciseNotes = new WeakMap();
@@ -1160,6 +1240,23 @@
         dateStyle: 'medium',
         timeStyle: 'short'
       });
+    }
+
+    function toggleBodyMind() {
+      const content = document.getElementById('body-mind-content');
+      const button = document.getElementById('body-mind-toggle');
+
+      const opening = content.hidden;
+      content.hidden = !opening;
+
+      button.textContent = opening ? '▾' : '▸';
+      button.setAttribute('aria-expanded', String(opening));
+      button.setAttribute(
+        'aria-label',
+        opening
+          ? 'Körper und Geist einklappen'
+          : 'Körper und Geist aufklappen'
+      );
     }
 
     function renderPreWorkout() {
@@ -1687,7 +1784,10 @@
         upButton.className = 'btn-sm icon-btn';
         upButton.textContent = '↑';
         upButton.title = 'Übung nach oben';
-        upButton.setAttribute('aria-label', `${exercise.name} nach oben verschieben`);
+        upButton.setAttribute(
+          'aria-label',
+          `${exercise.name} nach oben verschieben`
+        );
         upButton.disabled = exerciseIndex === 0;
         upButton.onclick = () => moveExercise(exerciseIndex, -1);
 
@@ -1696,7 +1796,10 @@
         downButton.className = 'btn-sm icon-btn';
         downButton.textContent = '↓';
         downButton.title = 'Übung nach unten';
-        downButton.setAttribute('aria-label', `${exercise.name} nach unten verschieben`);
+        downButton.setAttribute(
+          'aria-label',
+          `${exercise.name} nach unten verschieben`
+        );
         downButton.disabled = exerciseIndex === activeWorkout.length - 1;
         downButton.onclick = () => moveExercise(exerciseIndex, 1);
 
@@ -1738,7 +1841,6 @@
           updateCollapsedView();
         };
 
-        // Einklappbare Ausführungshinweise.
         const tip = document.createElement('p');
         tip.className = 'muted';
         tip.textContent =
@@ -1748,10 +1850,14 @@
           ' Bei Schmerzen abbrechen; bei Unsicherheit Fachpersonal fragen.';
 
         content.appendChild(
-          createFoldBox('ℹ️ Ausführungshinweise', tip, exercise, openExerciseInfo)
+          createFoldBox(
+            'ℹ️ Ausführungshinweise',
+            tip,
+            exercise,
+            openExerciseInfo
+          )
         );
 
-        // Einklappbare persönliche Notizen.
         const notes = document.createElement('textarea');
         notes.className = 'field';
         notes.placeholder = exercise.cardio
@@ -1767,7 +1873,12 @@
         };
 
         content.appendChild(
-          createFoldBox('📝 Meine Notizen', notes, exercise, openExerciseNotes)
+          createFoldBox(
+            '📝 Meine Notizen',
+            notes,
+            exercise,
+            openExerciseNotes
+          )
         );
 
         if (!exercise.cardio) {
@@ -1854,7 +1965,12 @@
           deleteButton.type = 'button';
           deleteButton.className = 'delete-set-btn';
           deleteButton.textContent = '✕';
-          deleteButton.setAttribute('aria-label', `Eintrag ${setIndex + 1} löschen`);
+
+          deleteButton.setAttribute(
+            'aria-label',
+            `Eintrag ${setIndex + 1} löschen`
+          );
+
           deleteButton.onclick = () => deleteSet(exerciseIndex, setIndex);
 
           row.append(number, firstInput, secondInput, checkButton, deleteButton);
