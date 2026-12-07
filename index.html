@@ -5,7 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#0f172a">
   <meta name="apple-mobile-web-app-capable" content="yes">
-
   <title>Gym Tracker Pro</title>
 
   <style>
@@ -24,12 +23,7 @@
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      font-family:
-        -apple-system,
-        BlinkMacSystemFont,
-        "Segoe UI",
-        Roboto,
-        sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     }
 
     body {
@@ -43,15 +37,14 @@
       top: 0;
       z-index: 10;
       background: #182238;
+      border-bottom: 1px solid var(--card-border);
       padding: 16px;
       text-align: center;
-      border-bottom: 1px solid var(--card-border);
     }
 
     header h1 {
       color: var(--primary);
       font-size: 1.25rem;
-      font-weight: 700;
     }
 
     .container {
@@ -60,64 +53,70 @@
       padding: 16px;
     }
 
-    /* Letzte Einheit */
-
-    .last-workout-card {
+    .card {
       background: var(--card-bg);
-      border: 1px solid var(--primary);
+      border: 1px solid var(--card-border);
       border-radius: 12px;
       padding: 16px;
       margin-bottom: 16px;
     }
 
-    .last-workout-heading {
+    .last-card {
+      border-color: var(--primary);
+    }
+
+    .summary-card {
+      border-color: var(--accent);
+      text-align: center;
+    }
+
+    .heading {
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
       gap: 12px;
     }
 
-    .last-workout-heading h2 {
+    h2 {
       font-size: 1.1rem;
     }
 
-    .last-workout-date {
+    .muted {
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      line-height: 1.5;
+    }
+
+    .date {
       color: var(--text-muted);
       font-size: 0.8rem;
       text-align: right;
     }
 
-    .last-workout-empty {
-      color: var(--text-muted);
-      font-size: 0.9rem;
-      line-height: 1.5;
-      margin-top: 10px;
-    }
-
-    .last-workout-stats {
+    .stats {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 8px;
       margin: 16px 0;
     }
 
-    .last-workout-stat {
+    .stat {
       min-width: 0;
       background: var(--bg);
       border: 1px solid var(--card-border);
       border-radius: 8px;
-      padding: 10px 6px;
+      padding: 10px 5px;
       text-align: center;
     }
 
-    .last-workout-stat-value {
+    .stat-value {
       color: #60a5fa;
-      font-size: 1.05rem;
+      font-size: 1rem;
       font-weight: 800;
       overflow-wrap: anywhere;
     }
 
-    .last-workout-stat-label {
+    .stat-label {
       color: var(--text-muted);
       font-size: 0.65rem;
       font-weight: 700;
@@ -125,19 +124,6 @@
       margin-top: 4px;
       text-transform: uppercase;
     }
-
-    .last-workout-exercises {
-      color: var(--text-muted);
-      font-size: 0.85rem;
-      line-height: 1.5;
-      overflow-wrap: anywhere;
-    }
-
-    .last-workout-exercises strong {
-      color: var(--text);
-    }
-
-    /* Pausentimer */
 
     .timer-card {
       display: flex;
@@ -151,12 +137,7 @@
       margin-bottom: 16px;
     }
 
-    .timer-label {
-      color: var(--text-muted);
-      font-size: 0.75rem;
-    }
-
-    .timer-val {
+    .timer-value {
       color: #60a5fa;
       font-family: monospace;
       font-size: 1.5rem;
@@ -168,16 +149,6 @@
       flex-wrap: wrap;
       justify-content: flex-end;
       gap: 4px;
-    }
-
-    /* Übungskarten */
-
-    .exercise-card {
-      background: var(--card-bg);
-      border: 1px solid var(--card-border);
-      border-radius: 12px;
-      padding: 16px;
-      margin-bottom: 16px;
     }
 
     .exercise-header {
@@ -212,8 +183,6 @@
       resize: vertical;
     }
 
-    /* Sätze und Cardio-Einträge */
-
     .sets-head,
     .set-row {
       display: grid;
@@ -237,7 +206,7 @@
       background: var(--bg);
       border: 1px solid var(--card-border);
       border-radius: 6px;
-      color: white;
+      color: var(--text);
       padding: 8px 4px;
       font-size: 1rem;
       text-align: center;
@@ -256,9 +225,9 @@
       width: 34px;
       height: 34px;
       margin: 0 auto;
+      background: transparent;
       border: 2px solid var(--card-border);
       border-radius: 50%;
-      background: transparent;
       color: transparent;
       cursor: pointer;
       font-weight: bold;
@@ -294,13 +263,11 @@
     }
 
     .empty-workout {
-      padding: 40px 20px;
+      padding: 32px 12px;
       color: var(--text-muted);
       line-height: 1.5;
       text-align: center;
     }
-
-    /* Buttons */
 
     .btn {
       width: 100%;
@@ -339,7 +306,7 @@
       color: var(--text-muted);
     }
 
-    .remove-exercise-btn {
+    .remove-btn {
       flex-shrink: 0;
       color: var(--danger);
     }
@@ -349,7 +316,49 @@
       margin-top: 6px;
     }
 
-    /* Übungskatalog */
+    .backup-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .history-list {
+      margin-top: 12px;
+    }
+
+    .history-entry {
+      background: var(--bg);
+      border: 1px solid var(--card-border);
+      border-radius: 8px;
+      padding: 12px;
+      margin-bottom: 8px;
+    }
+
+    .history-entry summary {
+      cursor: pointer;
+      font-weight: 700;
+      line-height: 1.4;
+    }
+
+    .history-summary {
+      margin-top: 8px;
+    }
+
+    .history-exercise {
+      border-top: 1px dashed var(--card-border);
+      padding-top: 10px;
+      margin-top: 10px;
+    }
+
+    .history-exercise strong {
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .history-note {
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
 
     .modal-overlay {
       position: fixed;
@@ -388,49 +397,7 @@
       border-bottom: 1px solid var(--card-border);
     }
 
-    .modal-item:hover {
-      background: var(--bg);
-    }
-
     .modal-item-category {
-      color: var(--text-muted);
-      font-size: 0.75rem;
-    }
-
-    .modal-empty {
-      padding: 10px;
-      color: var(--text-muted);
-    }
-
-    /* Auswertung */
-
-    .summary-card {
-      background: var(--card-bg);
-      border: 1px solid var(--accent);
-      border-radius: 12px;
-      padding: 16px;
-      margin-bottom: 16px;
-      text-align: center;
-    }
-
-    .summary-card h2 {
-      font-size: 1.2rem;
-    }
-
-    .summary-stats {
-      display: flex;
-      justify-content: space-around;
-      gap: 12px;
-      margin: 16px 0;
-    }
-
-    .stat-val {
-      color: var(--accent);
-      font-size: 1.4rem;
-      font-weight: 800;
-    }
-
-    .stat-lbl {
       color: var(--text-muted);
       font-size: 0.75rem;
     }
@@ -446,8 +413,8 @@
         padding: 6px 8px;
       }
 
-      .last-workout-stat-value {
-        font-size: 0.95rem;
+      .stat-value {
+        font-size: 0.9rem;
       }
     }
   </style>
@@ -460,130 +427,115 @@
 
   <main class="container">
 
-    <!-- Zusammenfassung der letzten Einheit -->
-    <section
-      class="last-workout-card"
-      aria-labelledby="last-workout-title"
-    >
-      <div class="last-workout-heading">
-        <h2 id="last-workout-title">Letzte Einheit</h2>
-        <span class="last-workout-date" id="last-workout-date"></span>
+    <!-- Letzte Einheit -->
+    <section class="card last-card">
+      <div class="heading">
+        <h2>Letzte Einheit</h2>
+        <span class="date" id="last-date"></span>
       </div>
 
-      <div class="last-workout-empty" id="last-workout-empty">
+      <p class="muted" id="last-empty" style="margin-top: 10px;">
         Noch keine abgeschlossene Einheit vorhanden.
-        Beende ein Workout, um hier deine Zusammenfassung zu sehen.
-      </div>
+      </p>
 
-      <div id="last-workout-details" style="display: none;">
-        <div class="last-workout-stats">
-          <div class="last-workout-stat">
-            <div
-              class="last-workout-stat-value"
-              id="last-workout-weight"
-            >
-              0 kg
-            </div>
-            <div class="last-workout-stat-label">
-              Bewegtes Gewicht
-            </div>
+      <div id="last-details" hidden>
+        <div class="stats">
+          <div class="stat">
+            <div class="stat-value" id="last-weight">0 kg</div>
+            <div class="stat-label">Bewegtes Gewicht</div>
           </div>
 
-          <div class="last-workout-stat">
-            <div
-              class="last-workout-stat-value"
-              id="last-workout-sets"
-            >
-              0
-            </div>
-            <div class="last-workout-stat-label">
-              Erledigte Einträge
-            </div>
+          <div class="stat">
+            <div class="stat-value" id="last-count">0</div>
+            <div class="stat-label">Erledigte Einträge</div>
           </div>
 
-          <div class="last-workout-stat">
-            <div
-              class="last-workout-stat-value"
-              id="last-workout-minutes"
-            >
-              0 Min.
-            </div>
-            <div class="last-workout-stat-label">
-              Cardio-Dauer
-            </div>
+          <div class="stat">
+            <div class="stat-value" id="last-minutes">0 Min.</div>
+            <div class="stat-label">Cardio-Dauer</div>
           </div>
         </div>
 
-        <p class="last-workout-exercises">
-          <strong>Übungen:</strong>
-          <span id="last-workout-exercises"></span>
+        <p class="muted">
+          <strong style="color: var(--text);">Übungen:</strong>
+          <span id="last-exercises"></span>
         </p>
       </div>
     </section>
 
+    <!-- Trainingsverlauf und Backup -->
+    <section class="card">
+      <h2>Trainingsverlauf &amp; Backup</h2>
+
+      <p class="muted" style="margin: 8px 0 12px;">
+        Deine Einheiten werden auf diesem Gerät gespeichert.
+        Sichere sie regelmäßig als Backup.
+      </p>
+
+      <button
+        type="button"
+        class="btn btn-outline"
+        id="history-toggle"
+        onclick="toggleHistory()"
+      >
+        Verlauf anzeigen
+      </button>
+
+      <div class="backup-actions">
+        <button
+          type="button"
+          class="btn btn-outline"
+          onclick="exportBackup()"
+        >
+          Backup exportieren
+        </button>
+
+        <button
+          type="button"
+          class="btn btn-outline"
+          onclick="document.getElementById('backup-file').click()"
+        >
+          Backup importieren
+        </button>
+      </div>
+
+      <input
+        type="file"
+        id="backup-file"
+        accept=".json,application/json"
+        hidden
+        onchange="importBackup(event)"
+      >
+
+      <div class="history-list" id="history-list" hidden></div>
+    </section>
+
     <!-- Pausentimer -->
-    <div
-      class="timer-card"
-      id="timer-banner"
-      style="display: none;"
-    >
+    <div class="timer-card" id="timer-banner" style="display: none;">
       <div>
-        <div class="timer-label">PAUSEN-TIMER</div>
-        <div class="timer-val" id="timer-display">01:30</div>
+        <div class="muted">PAUSEN-TIMER</div>
+        <div class="timer-value" id="timer-display">01:30</div>
       </div>
 
       <div class="timer-actions">
-        <button
-          type="button"
-          class="btn-sm btn-outline"
-          onclick="addTimerTime(15)"
-        >
+        <button class="btn-sm btn-outline" onclick="addTimerTime(15)">
           +15s
         </button>
-
-        <button
-          type="button"
-          class="btn-sm btn-outline"
-          onclick="addTimerTime(30)"
-        >
+        <button class="btn-sm btn-outline" onclick="addTimerTime(30)">
           +30s
         </button>
-
-        <button
-          type="button"
-          class="btn-sm btn-danger"
-          onclick="stopTimer()"
-        >
+        <button class="btn-sm btn-danger" onclick="stopTimer()">
           Stopp
         </button>
       </div>
     </div>
 
-    <!-- Auswertung des gerade beendeten Workouts -->
-    <section
-      class="summary-card"
-      id="summary-box"
-      style="display: none;"
-    >
+    <!-- Auswertung -->
+    <section class="card summary-card" id="summary-box" hidden>
       <h2>Workout abgeschlossen! 🎉</h2>
+      <p class="muted" id="summary-text" style="margin: 12px 0;"></p>
 
-      <div class="summary-stats">
-        <div>
-          <div class="stat-val" id="sum-weight">0 kg</div>
-          <div class="stat-lbl">BEWEGTES GEWICHT</div>
-        </div>
-
-        <div>
-          <div class="stat-val" id="sum-minutes">0 Min.</div>
-          <div class="stat-lbl">CARDIO</div>
-        </div>
-      </div>
-
-      <button
-        type="button"
-        class="btn btn-outline"
-        onclick="closeSummary()"
-      >
+      <button class="btn btn-outline" onclick="closeSummary()">
         Neues Workout starten
       </button>
     </section>
@@ -591,19 +543,11 @@
     <!-- Aktuelles Workout -->
     <div id="workout-list"></div>
 
-    <button
-      type="button"
-      class="btn btn-outline"
-      onclick="openExerciseModal()"
-    >
+    <button class="btn btn-outline" onclick="openExerciseModal()">
       + Übung hinzufügen
     </button>
 
-    <button
-      type="button"
-      class="btn btn-accent"
-      onclick="finishWorkout()"
-    >
+    <button class="btn btn-accent" onclick="finishWorkout()">
       Workout beenden &amp; auswerten
     </button>
   </main>
@@ -625,18 +569,14 @@
         id="modal-search"
         class="notes-box"
         style="margin-top: 8px;"
-        placeholder="Übung suchen, z.B. Laufband oder Brustpresse..."
+        placeholder="Übung suchen, z. B. Laufband oder Brustpresse..."
         oninput="filterCatalog()"
         aria-label="Übung suchen"
       >
 
-      <div class="modal-list" id="modal-catalog-list"></div>
+      <div class="modal-list" id="modal-list"></div>
 
-      <button
-        type="button"
-        class="btn btn-outline"
-        onclick="closeExerciseModal()"
-      >
+      <button class="btn btn-outline" onclick="closeExerciseModal()">
         Schließen
       </button>
     </div>
@@ -644,14 +584,10 @@
 
   <script>
     /*
-      Bei Kraftübungen:
-      w = Gewicht in kg
-      r = Wiederholungen
-
-      Bei Cardio:
-      w = Dauer in Minuten
-      r = Strecke in km
+      Kraft: w = Gewicht in kg, r = Wiederholungen
+      Cardio: w = Minuten, r = Kilometer
     */
+
     const exerciseCatalog = [
       // AUFWÄRMEN & CARDIO
       { id: 'warm1', name: 'Laufband – Gehen', cat: 'Aufwärmen', cardio: true },
@@ -746,26 +682,33 @@
       { id: 'ba7', name: 'Plank (Unterarmstütz)', cat: 'Bauch' }
     ];
 
+    const KEYS = {
+      workout: 'gym_active_workout',
+      notes: 'gym_notes',
+      last: 'gym_last_workout',
+      history: 'gym_workout_history'
+    };
+
     let activeWorkout = [];
     let notesData = {};
+    let workoutHistory = [];
+    let legacyLastWorkout = null;
     let timerInterval = null;
     let timerEndTime = null;
-    let storageWarningShown = false;
 
-    function getExerciseById(id) {
+    function getExercise(id) {
       return exerciseCatalog.find(exercise => exercise.id === id);
     }
 
     function makeExercise(id, sets) {
       return {
-        ...getExerciseById(id),
+        ...getExercise(id),
         sets
       };
     }
 
-    function init() {
-      // Beispiel-Workout für den ersten Start.
-      activeWorkout = [
+    function defaultWorkout() {
+      return [
         makeExercise('warm1', [
           { w: 10, r: 0, done: false }
         ]),
@@ -780,145 +723,110 @@
           { w: 120, r: 10, done: false }
         ])
       ];
-
-      try {
-        const savedNotes = localStorage.getItem('gym_notes');
-
-        if (savedNotes) {
-          const parsedNotes = JSON.parse(savedNotes);
-
-          if (
-            parsedNotes &&
-            typeof parsedNotes === 'object' &&
-            !Array.isArray(parsedNotes)
-          ) {
-            notesData = parsedNotes;
-          }
-        }
-      } catch (error) {
-        console.error('Notizen konnten nicht geladen werden:', error);
-      }
-
-      try {
-        const savedWorkout = localStorage.getItem('gym_active_workout');
-
-        if (savedWorkout) {
-          const parsedWorkout = JSON.parse(savedWorkout);
-
-          if (Array.isArray(parsedWorkout)) {
-            activeWorkout = parsedWorkout.filter(exercise =>
-              exercise &&
-              typeof exercise.name === 'string' &&
-              Array.isArray(exercise.sets)
-            );
-          }
-        }
-      } catch (error) {
-        console.error('Workout konnte nicht geladen werden:', error);
-      }
-
-      renderLastWorkoutSummary();
-      renderWorkout();
     }
 
-    function warnStorageFailure() {
-      if (storageWarningShown) return;
+    function isObject(value) {
+      return value !== null &&
+        typeof value === 'object' &&
+        !Array.isArray(value);
+    }
 
-      storageWarningShown = true;
-
-      alert(
-        'Die Daten konnten nicht dauerhaft gespeichert werden. ' +
-        'Bitte prüfe die Speichereinstellungen deines Browsers.'
+    function validExercises(exercises) {
+      return Array.isArray(exercises) && exercises.every(exercise =>
+        isObject(exercise) &&
+        typeof exercise.id === 'string' &&
+        typeof exercise.name === 'string' &&
+        Array.isArray(exercise.sets) &&
+        exercise.sets.every(set => isObject(set))
       );
+    }
+
+    function readStoredJSON(key, fallback) {
+      const value = localStorage.getItem(key);
+      return value === null ? fallback : JSON.parse(value);
+    }
+
+    function init() {
+      activeWorkout = defaultWorkout();
+
+      try {
+        const savedWorkout = readStoredJSON(KEYS.workout, null);
+
+        if (savedWorkout !== null) {
+          if (!validExercises(savedWorkout)) {
+            throw new Error('Ungültiges gespeichertes Workout');
+          }
+
+          activeWorkout = savedWorkout;
+        }
+
+        const savedNotes = readStoredJSON(KEYS.notes, {});
+        if (!isObject(savedNotes)) {
+          throw new Error('Ungültige gespeicherte Notizen');
+        }
+        notesData = savedNotes;
+
+        const savedHistory = readStoredJSON(KEYS.history, []);
+        if (!Array.isArray(savedHistory)) {
+          throw new Error('Ungültiger gespeicherter Verlauf');
+        }
+        workoutHistory = savedHistory;
+
+        legacyLastWorkout = readStoredJSON(KEYS.last, null);
+      } catch (error) {
+        console.error('Gespeicherte Daten konnten nicht gelesen werden:', error);
+
+        alert(
+          'Ein Teil der gespeicherten Daten konnte nicht gelesen werden. ' +
+          'Bitte lösche keine Browserdaten. Falls vorhanden, importiere ' +
+          'ein Backup.'
+        );
+      }
+
+      renderLastWorkout();
+      renderHistory();
+      renderWorkout();
     }
 
     function saveState() {
       try {
-        localStorage.setItem(
-          'gym_active_workout',
-          JSON.stringify(activeWorkout)
-        );
-
-        localStorage.setItem(
-          'gym_notes',
-          JSON.stringify(notesData)
-        );
+        localStorage.setItem(KEYS.workout, JSON.stringify(activeWorkout));
+        localStorage.setItem(KEYS.notes, JSON.stringify(notesData));
+        return true;
       } catch (error) {
         console.error('Workout konnte nicht gespeichert werden:', error);
-        warnStorageFailure();
+
+        alert(
+          'Das aktuelle Workout konnte nicht vollständig gespeichert werden. ' +
+          'Prüfe den Speicherplatz und sichere deine Daten, falls möglich.'
+        );
+
+        return false;
       }
     }
 
-    function formatNumber(value) {
-      const number = Number(value);
-
-      return (Number.isFinite(number) ? number : 0).toLocaleString(
-        'de-DE',
-        { maximumFractionDigits: 2 }
-      );
-    }
-
-    function nonNegativeNumber(value) {
+    function numberValue(value) {
       const number = Number(value);
       return Number.isFinite(number) ? Math.max(0, number) : 0;
     }
 
-    function renderLastWorkoutSummary(summary = null) {
-      const dateElement = document.getElementById('last-workout-date');
-      const emptyElement = document.getElementById('last-workout-empty');
-      const detailsElement = document.getElementById('last-workout-details');
+    function formatNumber(value) {
+      return numberValue(value).toLocaleString('de-DE', {
+        maximumFractionDigits: 2
+      });
+    }
 
-      if (!summary) {
-        try {
-          const saved = localStorage.getItem('gym_last_workout');
+    function formatDate(value) {
+      const date = new Date(value);
 
-          if (saved) {
-            summary = JSON.parse(saved);
-          }
-        } catch (error) {
-          console.error(
-            'Letzte Einheit konnte nicht geladen werden:',
-            error
-          );
-        }
+      if (Number.isNaN(date.getTime())) {
+        return 'Datum unbekannt';
       }
 
-      if (!summary || typeof summary !== 'object') {
-        dateElement.textContent = '';
-        emptyElement.style.display = 'block';
-        detailsElement.style.display = 'none';
-        return;
-      }
-
-      const date = new Date(summary.date);
-
-      dateElement.textContent = Number.isNaN(date.getTime())
-        ? 'Datum unbekannt'
-        : date.toLocaleString('de-DE', {
-            dateStyle: 'medium',
-            timeStyle: 'short'
-          });
-
-      document.getElementById('last-workout-weight').textContent =
-        `${formatNumber(summary.totalWeight)} kg`;
-
-      document.getElementById('last-workout-sets').textContent =
-        formatNumber(summary.completedSets);
-
-      document.getElementById('last-workout-minutes').textContent =
-        `${formatNumber(summary.totalMinutes)} Min.`;
-
-      const exercises = Array.isArray(summary.exercises)
-        ? summary.exercises
-        : [];
-
-      document.getElementById('last-workout-exercises').textContent =
-        exercises.length > 0
-          ? exercises.join(', ')
-          : 'Keine Übungen gespeichert';
-
-      emptyElement.style.display = 'none';
-      detailsElement.style.display = 'block';
+      return date.toLocaleString('de-DE', {
+        dateStyle: 'medium',
+        timeStyle: 'short'
+      });
     }
 
     function calculateExerciseStats(exercise) {
@@ -931,24 +839,157 @@
         if (!set.done) return;
 
         if (exercise.cardio) {
-          minutes += nonNegativeNumber(set.w);
-          distance += nonNegativeNumber(set.r);
+          minutes += numberValue(set.w);
+          distance += numberValue(set.r);
         } else {
-          const setWeight = nonNegativeNumber(set.w);
-          const setReps = Math.floor(nonNegativeNumber(set.r));
-
-          weight += setWeight * setReps;
+          weight += numberValue(set.w) * Math.floor(numberValue(set.r));
         }
 
         completedSets++;
       });
 
-      return {
-        weight,
-        minutes,
-        distance,
-        completedSets
-      };
+      return { weight, minutes, distance, completedSets };
+    }
+
+    function getLatestSummary() {
+      if (workoutHistory.length > 0) {
+        return workoutHistory[workoutHistory.length - 1];
+      }
+
+      return legacyLastWorkout;
+    }
+
+    function getExerciseNames(summary) {
+      if (Array.isArray(summary.exerciseDetails)) {
+        return summary.exerciseDetails.map(exercise => exercise.name);
+      }
+
+      // Kompatibilität mit der bisherigen Zusammenfassung.
+      if (Array.isArray(summary.exercises)) {
+        return summary.exercises.filter(name => typeof name === 'string');
+      }
+
+      return [];
+    }
+
+    function renderLastWorkout() {
+      const summary = getLatestSummary();
+      const empty = document.getElementById('last-empty');
+      const details = document.getElementById('last-details');
+
+      if (!isObject(summary)) {
+        document.getElementById('last-date').textContent = '';
+        empty.hidden = false;
+        details.hidden = true;
+        return;
+      }
+
+      document.getElementById('last-date').textContent =
+        formatDate(summary.date);
+
+      document.getElementById('last-weight').textContent =
+        `${formatNumber(summary.totalWeight)} kg`;
+
+      document.getElementById('last-count').textContent =
+        formatNumber(summary.completedSets);
+
+      document.getElementById('last-minutes').textContent =
+        `${formatNumber(summary.totalMinutes)} Min.`;
+
+      const names = getExerciseNames(summary);
+
+      document.getElementById('last-exercises').textContent =
+        names.length ? names.join(', ') : 'Keine Übungen gespeichert';
+
+      empty.hidden = true;
+      details.hidden = false;
+    }
+
+    function toggleHistory() {
+      const list = document.getElementById('history-list');
+      const button = document.getElementById('history-toggle');
+
+      list.hidden = !list.hidden;
+
+      button.textContent = list.hidden
+        ? 'Verlauf anzeigen'
+        : 'Verlauf ausblenden';
+    }
+
+    function renderHistory() {
+      const list = document.getElementById('history-list');
+      list.innerHTML = '';
+
+      if (workoutHistory.length === 0) {
+        const message = document.createElement('p');
+        message.className = 'muted';
+        message.textContent =
+          'Noch keine vollständigen Einheiten im Verlauf. ' +
+          'Neu beendete Workouts werden hier gespeichert.';
+        list.appendChild(message);
+        return;
+      }
+
+      [...workoutHistory].reverse().forEach(workout => {
+        const details = document.createElement('details');
+        details.className = 'history-entry';
+
+        const heading = document.createElement('summary');
+        heading.textContent = formatDate(workout.date);
+
+        const stats = document.createElement('p');
+        stats.className = 'muted history-summary';
+        stats.textContent =
+          `${formatNumber(workout.totalWeight)} kg bewegt · ` +
+          `${formatNumber(workout.completedSets)} Einträge · ` +
+          `${formatNumber(workout.totalMinutes)} Min. Cardio`;
+
+        details.append(heading, stats);
+
+        const exerciseDetails = Array.isArray(workout.exerciseDetails)
+          ? workout.exerciseDetails
+          : [];
+
+        exerciseDetails.forEach(exercise => {
+          const section = document.createElement('div');
+          section.className = 'history-exercise';
+
+          const name = document.createElement('strong');
+          name.textContent = exercise.name || 'Übung';
+          section.appendChild(name);
+
+          const sets = Array.isArray(exercise.sets) ? exercise.sets : [];
+
+          sets.forEach((set, index) => {
+            const line = document.createElement('p');
+            line.className = 'muted';
+
+            if (exercise.cardio) {
+              line.textContent =
+                `Eintrag ${index + 1}: ` +
+                `${formatNumber(set.w)} Min. · ${formatNumber(set.r)} km`;
+            } else {
+              line.textContent =
+                `Satz ${index + 1}: ` +
+                `${formatNumber(set.w)} kg × ${formatNumber(set.r)} Wdh.`;
+            }
+
+            section.appendChild(line);
+          });
+
+          if (exercise.note) {
+            const note = document.createElement('p');
+            note.className = 'muted history-note';
+            note.style.marginTop = '6px';
+            note.textContent = `Notiz: ${exercise.note}`;
+            section.appendChild(note);
+          }
+
+          details.appendChild(section);
+        });
+
+        list.appendChild(details);
+      });
     }
 
     function renderWorkout() {
@@ -959,18 +1000,16 @@
         container.innerHTML = `
           <div class="empty-workout">
             Keine Übungen im aktuellen Workout.<br>
-            Klicke unten auf <strong>+ Übung hinzufügen</strong>.
+            Tippe auf <strong>+ Übung hinzufügen</strong>.
           </div>
         `;
-
         return;
       }
 
       activeWorkout.forEach((exercise, exerciseIndex) => {
         const card = document.createElement('article');
-        card.className = 'exercise-card';
+        card.className = 'card';
 
-        // Kartenkopf
         const header = document.createElement('div');
         header.className = 'exercise-header';
 
@@ -987,29 +1026,26 @@
         titleWrapper.append(category, title);
 
         const removeButton = document.createElement('button');
-        removeButton.type = 'button';
-        removeButton.className =
-          'btn-sm btn-outline remove-exercise-btn';
+        removeButton.className = 'btn-sm btn-outline remove-btn';
         removeButton.textContent = 'Entfernen';
         removeButton.onclick = () => deleteExercise(exerciseIndex);
 
         header.append(titleWrapper, removeButton);
 
-        // Notizen
         const notes = document.createElement('textarea');
         notes.className = 'notes-box';
         notes.placeholder = exercise.cardio
-          ? 'Notizen, z.B. Geschwindigkeit oder Widerstand...'
-          : 'Geräteeinstellung / Notizen, z.B. Sitz Stufe 4...';
-
+          ? 'Notizen, z. B. Geschwindigkeit oder Widerstand...'
+          : 'Geräteeinstellung / Notizen, z. B. Sitz Stufe 4...';
         notes.value = notesData[exercise.id] || '';
         notes.setAttribute('aria-label', `Notizen für ${exercise.name}`);
-        notes.oninput = () => updateNote(exercise.id, notes.value);
+        notes.oninput = () => {
+          notesData[exercise.id] = notes.value;
+          saveState();
+        };
 
-        // Tabellenüberschrift
         const setsHead = document.createElement('div');
         setsHead.className = 'sets-head';
-
         setsHead.innerHTML = `
           <span>${exercise.cardio ? 'Nr.' : 'Satz'}</span>
           <span>${exercise.cardio ? 'Min.' : 'Kg'}</span>
@@ -1020,7 +1056,6 @@
 
         card.append(header, notes, setsHead);
 
-        // Sätze oder Cardio-Einträge
         exercise.sets.forEach((set, setIndex) => {
           const row = document.createElement('div');
           row.className = 'set-row';
@@ -1034,23 +1069,16 @@
           firstInput.inputMode = 'decimal';
           firstInput.min = '0';
           firstInput.step = 'any';
-          firstInput.placeholder = exercise.cardio ? 'Min.' : 'kg';
           firstInput.value = set.w ?? '';
+          firstInput.placeholder = exercise.cardio ? 'Min.' : 'kg';
           firstInput.setAttribute(
             'aria-label',
             exercise.cardio
               ? `Minuten für Eintrag ${setIndex + 1}`
               : `Gewicht für Satz ${setIndex + 1}`
           );
-
           firstInput.oninput = () => {
-            updateSet(
-              exerciseIndex,
-              setIndex,
-              'w',
-              firstInput.value,
-              card
-            );
+            updateSet(exerciseIndex, setIndex, 'w', firstInput.value, card);
           };
 
           const secondInput = document.createElement('input');
@@ -1058,60 +1086,38 @@
           secondInput.inputMode = exercise.cardio ? 'decimal' : 'numeric';
           secondInput.min = '0';
           secondInput.step = exercise.cardio ? 'any' : '1';
-          secondInput.placeholder = exercise.cardio ? 'km' : 'Wdh.';
           secondInput.value = set.r ?? '';
+          secondInput.placeholder = exercise.cardio ? 'km' : 'Wdh.';
           secondInput.setAttribute(
             'aria-label',
             exercise.cardio
               ? `Kilometer für Eintrag ${setIndex + 1}`
               : `Wiederholungen für Satz ${setIndex + 1}`
           );
-
           secondInput.oninput = () => {
-            updateSet(
-              exerciseIndex,
-              setIndex,
-              'r',
-              secondInput.value,
-              card
-            );
+            updateSet(exerciseIndex, setIndex, 'r', secondInput.value, card);
           };
 
           const checkButton = document.createElement('button');
-          checkButton.type = 'button';
-          checkButton.className =
-            `check-btn${set.done ? ' done' : ''}`;
+          checkButton.className = `check-btn${set.done ? ' done' : ''}`;
           checkButton.textContent = '✓';
-
           checkButton.setAttribute(
             'aria-label',
             set.done
               ? `Eintrag ${setIndex + 1} als offen markieren`
               : `Eintrag ${setIndex + 1} als erledigt markieren`
           );
-
-          checkButton.setAttribute(
-            'aria-pressed',
-            String(Boolean(set.done))
-          );
-
-          checkButton.onclick = () => {
-            toggleSet(exerciseIndex, setIndex);
-          };
+          checkButton.setAttribute('aria-pressed', String(Boolean(set.done)));
+          checkButton.onclick = () => toggleSet(exerciseIndex, setIndex);
 
           const deleteButton = document.createElement('button');
-          deleteButton.type = 'button';
           deleteButton.className = 'delete-set-btn';
           deleteButton.textContent = '✕';
-
           deleteButton.setAttribute(
             'aria-label',
             `Eintrag ${setIndex + 1} löschen`
           );
-
-          deleteButton.onclick = () => {
-            deleteSet(exerciseIndex, setIndex);
-          };
+          deleteButton.onclick = () => deleteSet(exerciseIndex, setIndex);
 
           row.append(
             number,
@@ -1125,7 +1131,6 @@
         });
 
         const addButton = document.createElement('button');
-        addButton.type = 'button';
         addButton.className = 'btn-sm btn-outline add-set-btn';
         addButton.textContent = exercise.cardio
           ? '+ Cardio-Eintrag hinzufügen'
@@ -1178,21 +1183,15 @@
       }
 
       saveState();
-
-      // Nur den Kartenfuß aktualisieren, damit das Eingabefeld
-      // beim Tippen den Fokus behält.
       updateExerciseFooter(card, exercise);
     }
 
     function toggleSet(exerciseIndex, setIndex) {
-      const exercise = activeWorkout[exerciseIndex];
-      const set = exercise.sets[setIndex];
+      const set = activeWorkout[exerciseIndex].sets[setIndex];
       const wasDone = Boolean(set.done);
-
       set.done = !wasDone;
 
-      // Der Timer startet nach Kraftsätzen und Cardio-Einträgen.
-      // Wenn ein Haken entfernt wird, startet kein neuer Timer.
+      // Timer nach Kraft- und Cardio-Einträgen.
       if (!wasDone) {
         startTimer(90);
       }
@@ -1205,15 +1204,15 @@
       const exercise = activeWorkout[exerciseIndex];
       const sets = exercise.sets;
 
-      const defaultSet = exercise.cardio
+      const fallback = exercise.cardio
         ? { w: 10, r: 0 }
         : { w: 0, r: 10 };
 
-      const lastSet = sets[sets.length - 1] || defaultSet;
+      const last = sets[sets.length - 1] || fallback;
 
       sets.push({
-        w: lastSet.w,
-        r: lastSet.r,
+        w: last.w,
+        r: last.r,
         done: false
       });
 
@@ -1233,16 +1232,10 @@
       renderWorkout();
     }
 
-    function updateNote(id, text) {
-      notesData[id] = text;
-      saveState();
-    }
-
     function openExerciseModal() {
-      const modal = document.getElementById('modal-catalog');
-      const search = document.getElementById('modal-search');
+      document.getElementById('modal-catalog').style.display = 'flex';
 
-      modal.style.display = 'flex';
+      const search = document.getElementById('modal-search');
       search.value = '';
       filterCatalog();
       search.focus();
@@ -1259,7 +1252,7 @@
         .trim()
         .toLowerCase();
 
-      const list = document.getElementById('modal-catalog-list');
+      const list = document.getElementById('modal-list');
       list.innerHTML = '';
 
       const filtered = exerciseCatalog.filter(exercise =>
@@ -1269,7 +1262,7 @@
 
       if (filtered.length === 0) {
         const empty = document.createElement('p');
-        empty.className = 'modal-empty';
+        empty.className = 'muted';
         empty.textContent = 'Keine passende Übung gefunden.';
         list.appendChild(empty);
         return;
@@ -1290,12 +1283,11 @@
 
         info.append(name, category);
 
-        const addButton = document.createElement('button');
-        addButton.type = 'button';
-        addButton.className = 'btn-sm btn-outline';
-        addButton.textContent = '+ Hinzufügen';
+        const button = document.createElement('button');
+        button.className = 'btn-sm btn-outline';
+        button.textContent = '+ Hinzufügen';
 
-        addButton.onclick = () => {
+        button.onclick = () => {
           activeWorkout.push({
             ...exercise,
             sets: exercise.cardio
@@ -1308,14 +1300,13 @@
           closeExerciseModal();
         };
 
-        item.append(info, addButton);
+        item.append(info, button);
         list.appendChild(item);
       });
     }
 
     function startTimer(seconds) {
       clearInterval(timerInterval);
-
       timerEndTime = Date.now() + seconds * 1000;
 
       document.getElementById('timer-banner').style.display = 'flex';
@@ -1399,7 +1390,7 @@
       let totalWeight = 0;
       let totalMinutes = 0;
       let completedSets = 0;
-      const exercises = [];
+      const exerciseDetails = [];
 
       activeWorkout.forEach(exercise => {
         const stats = calculateExerciseStats(exercise);
@@ -1408,73 +1399,241 @@
         totalMinutes += stats.minutes;
         completedSets += stats.completedSets;
 
-        if (stats.completedSets > 0) {
-          exercises.push(exercise.name);
+        const completed = exercise.sets.filter(set => set.done);
+
+        if (completed.length > 0) {
+          exerciseDetails.push({
+            id: exercise.id,
+            name: exercise.name,
+            cat: exercise.cat || '',
+            cardio: Boolean(exercise.cardio),
+            note: String(notesData[exercise.id] || ''),
+            sets: completed.map(set => ({
+              w: numberValue(set.w),
+              r: numberValue(set.r)
+            }))
+          });
         }
       });
 
       if (completedSets === 0) {
         alert(
           'Bitte markiere mindestens einen Satz oder Cardio-Eintrag ' +
-          'als erledigt, bevor du das Workout beendest.'
+          'als erledigt.'
         );
-
         return;
       }
 
-      // Zusammenfassung erstellen, bevor die Haken zurückgesetzt werden.
-      const summary = {
+      // Vollständige Momentaufnahme vor dem Zurücksetzen der Haken.
+      const workout = {
         date: new Date().toISOString(),
         totalWeight,
         totalMinutes,
         completedSets,
-        exercises
+        exerciseDetails
       };
 
-      try {
-        localStorage.setItem(
-          'gym_last_workout',
-          JSON.stringify(summary)
-        );
-      } catch (error) {
-        console.error(
-          'Letzte Einheit konnte nicht gespeichert werden:',
-          error
-        );
+      const newHistory = [...workoutHistory, workout];
 
-        warnStorageFailure();
+      try {
+        // Erst speichern, dann die Haken zurücksetzen.
+        localStorage.setItem(KEYS.history, JSON.stringify(newHistory));
+      } catch (error) {
+        console.error('Einheit konnte nicht gespeichert werden:', error);
+
+        alert(
+          'Die Einheit konnte nicht im Verlauf gespeichert werden. ' +
+          'Die Haken bleiben erhalten. Bitte prüfe den Speicherplatz ' +
+          'und exportiere, wenn möglich, ein Backup.'
+        );
+        return;
       }
 
-      renderLastWorkoutSummary(summary);
-      stopTimer();
+      workoutHistory = newHistory;
 
-      document.getElementById('sum-weight').textContent =
-        `${formatNumber(totalWeight)} kg`;
-
-      document.getElementById('sum-minutes').textContent =
-        `${formatNumber(totalMinutes)} Min.`;
-
-      document.getElementById('summary-box').style.display = 'block';
-
-      // Alle Haken zurücksetzen.
-      // Übungen, Gewichte, Wiederholungen, Cardio-Werte und Notizen bleiben.
       activeWorkout.forEach(exercise => {
         exercise.sets.forEach(set => {
           set.done = false;
         });
       });
 
-      saveState();
+      const activeSaved = saveState();
+
+      stopTimer();
+      renderLastWorkout();
+      renderHistory();
       renderWorkout();
 
-      window.scrollTo({
-        top: 0,
-        behavior: 'smooth'
-      });
+      document.getElementById('summary-text').textContent =
+        `${formatNumber(totalWeight)} kg bewegt · ` +
+        `${formatNumber(totalMinutes)} Min. Cardio · ` +
+        `${formatNumber(completedSets)} erledigte Einträge`;
+
+      document.getElementById('summary-box').hidden = false;
+
+      if (!activeSaved) {
+        alert(
+          'Die Einheit wurde im Verlauf gespeichert, aber das Zurücksetzen ' +
+          'der Haken konnte nicht dauerhaft gespeichert werden. ' +
+          'Bitte prüfe die Haken nach dem erneuten Öffnen.'
+        );
+      }
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
     function closeSummary() {
-      document.getElementById('summary-box').style.display = 'none';
+      document.getElementById('summary-box').hidden = true;
+    }
+
+    function exportBackup() {
+      const backup = {
+        format: 'gym-tracker-pro-backup',
+        version: 1,
+        exportedAt: new Date().toISOString(),
+        activeWorkout,
+        notesData,
+        workoutHistory,
+        legacyLastWorkout
+      };
+
+      try {
+        const blob = new Blob(
+          [JSON.stringify(backup, null, 2)],
+          { type: 'application/json' }
+        );
+
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        const date = new Date().toISOString().slice(0, 10);
+
+        link.href = url;
+        link.download = `gym-tracker-backup-${date}.json`;
+
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+
+        setTimeout(() => URL.revokeObjectURL(url), 60000);
+      } catch (error) {
+        console.error('Backup konnte nicht exportiert werden:', error);
+        alert('Das Backup konnte nicht erstellt werden.');
+      }
+    }
+
+    function validHistory(history) {
+      return Array.isArray(history) && history.every(workout =>
+        isObject(workout) &&
+        typeof workout.date === 'string' &&
+        Array.isArray(workout.exerciseDetails) &&
+        validExercises(workout.exerciseDetails)
+      );
+    }
+
+    async function importBackup(event) {
+      const input = event.target;
+      const file = input.files && input.files[0];
+
+      if (!file) return;
+
+      try {
+        const text = await file.text();
+        const backup = JSON.parse(text);
+
+        if (
+          !isObject(backup) ||
+          backup.format !== 'gym-tracker-pro-backup' ||
+          backup.version !== 1 ||
+          !validExercises(backup.activeWorkout) ||
+          !isObject(backup.notesData) ||
+          !validHistory(backup.workoutHistory) ||
+          !(
+            backup.legacyLastWorkout === null ||
+            isObject(backup.legacyLastWorkout)
+          )
+        ) {
+          throw new Error('Ungültiges oder nicht unterstütztes Backup');
+        }
+
+        const confirmed = confirm(
+          'Das Backup ersetzt den aktuellen Trainingsverlauf, ' +
+          'das aktuelle Workout und die Notizen auf diesem Gerät.\n\n' +
+          'Exportiere vorher ein Backup, wenn du die aktuellen Daten ' +
+          'behalten möchtest.\n\n' +
+          'Jetzt ersetzen?'
+        );
+
+        if (!confirmed) return;
+
+        const updates = {
+          [KEYS.workout]: JSON.stringify(backup.activeWorkout),
+          [KEYS.notes]: JSON.stringify(backup.notesData),
+          [KEYS.history]: JSON.stringify(backup.workoutHistory),
+          [KEYS.last]: backup.legacyLastWorkout === null
+            ? null
+            : JSON.stringify(backup.legacyLastWorkout)
+        };
+
+        // Bisherige Speicherwerte für einen Rücksetzversuch sichern.
+        const previous = {};
+
+        for (const key of Object.keys(updates)) {
+          previous[key] = localStorage.getItem(key);
+        }
+
+        try {
+          for (const [key, value] of Object.entries(updates)) {
+            if (value === null) {
+              localStorage.removeItem(key);
+            } else {
+              localStorage.setItem(key, value);
+            }
+          }
+        } catch (storageError) {
+          // Rücksetzen ist bei Speicherproblemen nur ein Versuch.
+          let restored = true;
+
+          for (const [key, value] of Object.entries(previous)) {
+            try {
+              if (value === null) {
+                localStorage.removeItem(key);
+              } else {
+                localStorage.setItem(key, value);
+              }
+            } catch (restoreError) {
+              restored = false;
+            }
+          }
+
+          throw new Error(
+            restored
+              ? 'Das Backup konnte nicht gespeichert werden. Die bisherigen Daten wurden wiederhergestellt.'
+              : 'Das Backup konnte nicht vollständig gespeichert werden. Bitte überprüfe deine Daten und behalte beide Backup-Dateien.'
+          );
+        }
+
+        activeWorkout = backup.activeWorkout;
+        notesData = backup.notesData;
+        workoutHistory = backup.workoutHistory;
+        legacyLastWorkout = backup.legacyLastWorkout;
+
+        stopTimer();
+        closeSummary();
+        renderWorkout();
+        renderLastWorkout();
+        renderHistory();
+
+        alert('Das Backup wurde erfolgreich importiert.');
+      } catch (error) {
+        console.error('Backup-Import fehlgeschlagen:', error);
+
+        alert(
+          'Das Backup konnte nicht importiert werden.\n\n' +
+          error.message
+        );
+      } finally {
+        input.value = '';
+      }
     }
 
     init();
