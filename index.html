@@ -54,17 +54,12 @@
 
     main {
       max-width: 600px;
-      margin: auto;
+      margin: 0 auto;
       padding: 16px;
     }
 
-    h2 {
-      font-size: 1.1rem;
-    }
-
-    h3 {
-      font-size: 1rem;
-    }
+    h2 { font-size: 1.1rem; }
+    h3 { font-size: 1rem; }
 
     .card {
       margin-bottom: 16px;
@@ -180,64 +175,6 @@
     textarea.field {
       min-height: 70px;
       resize: vertical;
-    }
-
-    .stats {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 8px;
-      margin: 16px 0;
-    }
-
-    .stat {
-      min-width: 0;
-      padding: 10px 5px;
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      text-align: center;
-    }
-
-    .stat-value {
-      color: #60a5fa;
-      font-size: 1rem;
-      font-weight: 800;
-      overflow-wrap: anywhere;
-    }
-
-    .stat-label {
-      margin-top: 4px;
-      color: var(--muted);
-      font-size: 0.65rem;
-      font-weight: 700;
-      line-height: 1.3;
-      text-transform: uppercase;
-    }
-
-    .backup-actions {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-    }
-
-    .mood-options {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
-
-    .mood-btn {
-      width: 48px;
-      height: 48px;
-      background: var(--bg);
-      border: 2px solid var(--border);
-      border-radius: 10px;
-      font-size: 1.6rem;
-    }
-
-    .mood-btn.selected {
-      background: #172554;
-      border-color: var(--primary);
     }
 
     .training-time {
@@ -436,6 +373,32 @@
       text-align: center;
     }
 
+    .mood-options {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .mood-btn {
+      width: 48px;
+      height: 48px;
+      background: var(--bg);
+      border: 2px solid var(--border);
+      border-radius: 10px;
+      font-size: 1.6rem;
+    }
+
+    .mood-btn.selected {
+      background: #172554;
+      border-color: var(--primary);
+    }
+
+    .backup-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
     .history-list {
       margin-top: 12px;
     }
@@ -468,6 +431,38 @@
     .history-note {
       white-space: pre-wrap;
       overflow-wrap: anywhere;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      margin: 16px 0;
+    }
+
+    .stat {
+      min-width: 0;
+      padding: 10px 5px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      text-align: center;
+    }
+
+    .stat-value {
+      color: #60a5fa;
+      font-size: 1rem;
+      font-weight: 800;
+      overflow-wrap: anywhere;
+    }
+
+    .stat-label {
+      margin-top: 4px;
+      color: var(--muted);
+      font-size: 0.65rem;
+      font-weight: 700;
+      line-height: 1.3;
+      text-transform: uppercase;
     }
 
     .comparison {
@@ -561,116 +556,82 @@
   </header>
 
   <main>
-    <!-- Letzte Einheit -->
-    <section class="card last-card">
-      <div class="heading">
-        <h2>Letzte Einheit</h2>
-        <span class="date" id="last-date"></span>
-      </div>
+    <!-- 1. Trainingszeit -->
+    <section class="card">
+      <h2>Trainingszeit</h2>
 
-      <p class="muted" id="last-empty" style="margin-top:10px;">
-        Noch keine abgeschlossene Einheit vorhanden.
+      <div class="training-time" id="training-time">00:00:00</div>
+
+      <p class="muted" id="training-status" style="margin-bottom:12px;">
+        Training noch nicht gestartet.
       </p>
 
-      <div id="last-details" hidden>
-        <div class="stats">
-          <div class="stat">
-            <div class="stat-value" id="last-weight">0 kg</div>
-            <div class="stat-label">Bewegtes Gewicht</div>
-          </div>
+      <button
+        type="button"
+        class="btn btn-accent"
+        id="start-training-btn"
+        onclick="startTraining()"
+      >
+        Training starten
+      </button>
 
-          <div class="stat">
-            <div class="stat-value" id="last-count">0</div>
-            <div class="stat-label">Erledigte Einträge</div>
-          </div>
-
-          <div class="stat">
-            <div class="stat-value" id="last-minutes">0 Min.</div>
-            <div class="stat-label">Cardio-Dauer</div>
-          </div>
-
-          <div class="stat">
-            <div class="stat-value" id="last-duration">–</div>
-            <div class="stat-label">Gesamtzeit</div>
-          </div>
-        </div>
-
-        <p class="muted">
-          <strong style="color:var(--text);">Übungen:</strong>
-          <span id="last-exercises"></span>
-        </p>
-
-        <p class="muted" id="last-wellbeing" style="margin-top:8px;"></p>
-        <div id="last-comparison"></div>
-      </div>
+      <p class="muted">
+        Die Zeit läuft bis zum Beenden der Einheit weiter – inklusive Pausen,
+        auch wenn die Seite geschlossen ist.
+      </p>
     </section>
 
-    <!-- Trainingsverlauf und Backup: einklappbar -->
-    <section class="card">
-      <div class="heading">
-        <h2>Trainingsverlauf &amp; Backup</h2>
-
-        <button
-          type="button"
-          class="btn-sm icon-btn"
-          id="history-card-toggle"
-          aria-controls="history-card-content"
-          aria-expanded="false"
-          aria-label="Trainingsverlauf und Backup aufklappen"
-          onclick="toggleSection(
-            'history-card-content',
-            'history-card-toggle',
-            'Trainingsverlauf und Backup'
-          )"
-        >▸</button>
+    <!-- Pausentimer: erscheint nach einem erledigten Eintrag -->
+    <div class="timer-card" id="timer-banner" hidden>
+      <div>
+        <div class="muted">PAUSEN-TIMER</div>
+        <div class="timer-value" id="timer-display">01:30</div>
       </div>
 
-      <div id="history-card-content" hidden>
-        <p class="muted" style="margin:12px 0;">
-          Deine Einheiten werden auf diesem Gerät gespeichert.
-          Sichere sie regelmäßig als Backup.
-        </p>
-
-        <button
-          type="button"
-          class="btn btn-outline"
-          id="history-toggle"
-          onclick="toggleHistory()"
-        >
-          Verlauf anzeigen
+      <div class="timer-actions">
+        <button type="button" class="btn-sm" onclick="addTimerTime(15)">
+          +15s
         </button>
 
-        <div class="backup-actions">
-          <button
-            type="button"
-            class="btn btn-outline"
-            onclick="exportBackup()"
-          >
-            Backup exportieren
-          </button>
+        <button type="button" class="btn-sm" onclick="addTimerTime(30)">
+          +30s
+        </button>
 
-          <button
-            type="button"
-            class="btn btn-outline"
-            onclick="document.getElementById('backup-file').click()"
-          >
-            Backup importieren
-          </button>
-        </div>
-
-        <input
-          type="file"
-          id="backup-file"
-          accept=".json,application/json"
-          hidden
-          onchange="importBackup(event)"
-        >
-
-        <div class="history-list" id="history-list" hidden></div>
+        <button type="button" class="btn-sm btn-danger" onclick="stopTimer()">
+          Stopp
+        </button>
       </div>
+    </div>
+
+    <!-- Auswertung: erscheint nach dem Beenden -->
+    <section class="card summary-card" id="summary-box" hidden>
+      <h2>Workout abgeschlossen! 🎉</h2>
+
+      <p class="muted" id="summary-text" style="margin:12px 0;"></p>
+
+      <p class="muted" style="margin-bottom:12px;">
+        Den Vergleich findest du weiter unten unter „Letzte Einheit“.
+      </p>
+
+      <button type="button" class="btn btn-outline" onclick="closeSummary()">
+        Neues Workout starten
+      </button>
     </section>
 
-    <!-- Körper & Geist -->
+    <!-- 2. Übungen -->
+    <div id="workout-list"></div>
+
+    <!-- 3. Übung hinzufügen -->
+    <button type="button" class="btn btn-outline" onclick="openExerciseModal()">
+      + Übung hinzufügen
+    </button>
+
+    <!-- 4. Workout beenden -->
+    <button type="button" class="btn btn-accent" onclick="finishWorkout()">
+      Workout beenden &amp; auswerten
+    </button>
+
+    <!-- 5. Körper & Geist -->
     <section class="card">
       <div class="heading">
         <h2>Körper &amp; Geist</h2>
@@ -747,78 +708,128 @@
       </div>
     </section>
 
-    <!-- Gesamtzeit -->
+    <!-- 6. Trainingsverlauf und Backup -->
     <section class="card">
-      <h2>Trainingszeit</h2>
+      <div class="heading">
+        <h2>Trainingsverlauf &amp; Backup</h2>
 
-      <div class="training-time" id="training-time">00:00:00</div>
-
-      <p class="muted" id="training-status" style="margin-bottom:12px;">
-        Training noch nicht gestartet.
-      </p>
-
-      <button
-        type="button"
-        class="btn btn-accent"
-        id="start-training-btn"
-        onclick="startTraining()"
-      >
-        Training starten
-      </button>
-
-      <p class="muted">
-        Die Zeit läuft bis zum Beenden der Einheit weiter – inklusive Pausen,
-        auch wenn die Seite geschlossen ist.
-      </p>
-    </section>
-
-    <!-- Pausentimer -->
-    <div class="timer-card" id="timer-banner" hidden>
-      <div>
-        <div class="muted">PAUSEN-TIMER</div>
-        <div class="timer-value" id="timer-display">01:30</div>
+        <button
+          type="button"
+          class="btn-sm icon-btn"
+          id="history-card-toggle"
+          aria-controls="history-card-content"
+          aria-expanded="false"
+          aria-label="Trainingsverlauf und Backup aufklappen"
+          onclick="toggleSection(
+            'history-card-content',
+            'history-card-toggle',
+            'Trainingsverlauf und Backup'
+          )"
+        >▸</button>
       </div>
 
-      <div class="timer-actions">
-        <button type="button" class="btn-sm" onclick="addTimerTime(15)">
-          +15s
+      <div id="history-card-content" hidden>
+        <p class="muted" style="margin:12px 0;">
+          Deine Einheiten werden auf diesem Gerät gespeichert.
+          Sichere sie regelmäßig als Backup.
+        </p>
+
+        <button
+          type="button"
+          class="btn btn-outline"
+          id="history-toggle"
+          onclick="toggleHistory()"
+        >
+          Verlauf anzeigen
         </button>
 
-        <button type="button" class="btn-sm" onclick="addTimerTime(30)">
-          +30s
-        </button>
+        <div class="backup-actions">
+          <button type="button" class="btn btn-outline" onclick="exportBackup()">
+            Backup exportieren
+          </button>
 
-        <button type="button" class="btn-sm btn-danger" onclick="stopTimer()">
-          Stopp
-        </button>
+          <button
+            type="button"
+            class="btn btn-outline"
+            onclick="document.getElementById('backup-file').click()"
+          >
+            Backup importieren
+          </button>
+        </div>
+
+        <input
+          type="file"
+          id="backup-file"
+          accept=".json,application/json"
+          hidden
+          onchange="importBackup(event)"
+        >
+
+        <div class="history-list" id="history-list" hidden></div>
       </div>
-    </div>
-
-    <!-- Auswertung -->
-    <section class="card summary-card" id="summary-box" hidden>
-      <h2>Workout abgeschlossen! 🎉</h2>
-
-      <p class="muted" id="summary-text" style="margin:12px 0;"></p>
-
-      <p class="muted" style="margin-bottom:12px;">
-        Den Vergleich findest du oben unter „Letzte Einheit“.
-      </p>
-
-      <button type="button" class="btn btn-outline" onclick="closeSummary()">
-        Neues Workout starten
-      </button>
     </section>
 
-    <!-- Aktuelles Workout -->
-    <div id="workout-list"></div>
+    <!-- 7. Letzte Einheit: einklappbar -->
+    <section class="card last-card">
+      <div class="heading">
+        <div>
+          <h2>Letzte Einheit</h2>
+          <p class="date" id="last-date" style="text-align:left; margin-top:4px;"></p>
+        </div>
 
-    <button type="button" class="btn btn-outline" onclick="openExerciseModal()">
-      + Übung hinzufügen
-    </button>
+        <button
+          type="button"
+          class="btn-sm icon-btn"
+          id="last-card-toggle"
+          aria-controls="last-card-content"
+          aria-expanded="false"
+          aria-label="Letzte Einheit aufklappen"
+          onclick="toggleSection(
+            'last-card-content',
+            'last-card-toggle',
+            'Letzte Einheit'
+          )"
+        >▸</button>
+      </div>
 
-    <button type="button" class="btn btn-accent" onclick="finishWorkout()">
-      Workout beenden &amp; auswerten
-    </button>
+      <div id="last-card-content" hidden>
+        <p class="muted" id="last-empty" style="margin-top:12px;">
+          Noch keine abgeschlossene Einheit vorhanden.
+        </p>
+
+        <div id="last-details" hidden>
+          <div class="stats">
+            <div class="stat">
+              <div class="stat-value" id="last-weight">0 kg</div>
+              <div class="stat-label">Bewegtes Gewicht</div>
+            </div>
+
+            <div class="stat">
+              <div class="stat-value" id="last-count">0</div>
+              <div class="stat-label">Erledigte Einträge</div>
+            </div>
+
+            <div class="stat">
+              <div class="stat-value" id="last-minutes">0 Min.</div>
+              <div class="stat-label">Cardio-Dauer</div>
+            </div>
+
+            <div class="stat">
+              <div class="stat-value" id="last-duration">–</div>
+              <div class="stat-label">Gesamtzeit</div>
+            </div>
+          </div>
+
+          <p class="muted">
+            <strong style="color:var(--text);">Übungen:</strong>
+            <span id="last-exercises"></span>
+          </p>
+
+          <p class="muted" id="last-wellbeing" style="margin-top:8px;"></p>
+          <div id="last-comparison"></div>
+        </div>
+      </div>
+    </section>
   </main>
 
   <!-- Übungskatalog -->
@@ -1027,7 +1038,7 @@
     let timerInterval = null;
     let timerEndTime = null;
 
-    // Ansichtszustände bleiben während der aktuellen Nutzung erhalten.
+    // Die Ansichtszustände gelten während der aktuellen Nutzung.
     const collapsedExercises = new WeakMap();
     const openExerciseInfo = new WeakMap();
     const openExerciseNotes = new WeakMap();
@@ -1198,9 +1209,9 @@
 
       renderPreWorkout();
       renderTrainingClock();
-      renderLastWorkout();
-      renderHistory();
       renderWorkout();
+      renderHistory();
+      renderLastWorkout();
 
       setInterval(renderTrainingClock, 1000);
 
@@ -1295,7 +1306,7 @@
       return rounded > 0 ? `+${formatted}` : `−${formatted}`;
     }
 
-    // Öffnet und schließt die Karten „Verlauf“ und „Körper & Geist“.
+    // Öffnet und schließt die drei Karten unter dem Workout.
     function toggleSection(contentId, buttonId, label) {
       const content = document.getElementById(contentId);
       const button = document.getElementById(buttonId);
@@ -1346,9 +1357,7 @@
         return;
       }
 
-      if (trainingStart !== null) {
-        return;
-      }
+      if (trainingStart !== null) return;
 
       const start = Date.now();
 
@@ -2495,9 +2504,9 @@
       stopTimer();
       renderTrainingClock();
       renderPreWorkout();
-      renderLastWorkout();
-      renderHistory();
       renderWorkout();
+      renderHistory();
+      renderLastWorkout();
 
       document.getElementById('summary-text').textContent =
         `Gesamtzeit: ${formatDuration(durationSeconds)} · ` +
@@ -2681,8 +2690,8 @@
         renderPreWorkout();
         renderTrainingClock();
         renderWorkout();
-        renderLastWorkout();
         renderHistory();
+        renderLastWorkout();
 
         alert('Das Backup wurde erfolgreich importiert.');
       } catch (error) {
