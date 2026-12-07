@@ -5,7 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0f172a">
   <meta name="apple-mobile-web-app-capable" content="yes">
-
   <title>Gym Tracker Pro</title>
 
   <style>
@@ -58,6 +57,14 @@
       padding: 16px;
     }
 
+    h2 {
+      font-size: 1.1rem;
+    }
+
+    h3 {
+      font-size: 1rem;
+    }
+
     .card {
       margin-bottom: 16px;
       padding: 16px;
@@ -72,14 +79,6 @@
 
     .summary-card {
       border-color: var(--accent);
-    }
-
-    h2 {
-      font-size: 1.1rem;
-    }
-
-    h3 {
-      font-size: 1rem;
     }
 
     .heading {
@@ -99,38 +98,6 @@
       color: var(--muted);
       font-size: 0.8rem;
       text-align: right;
-    }
-
-    .stats {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 8px;
-      margin: 16px 0;
-    }
-
-    .stat {
-      min-width: 0;
-      padding: 10px 5px;
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      text-align: center;
-    }
-
-    .stat-value {
-      color: #60a5fa;
-      font-size: 1rem;
-      font-weight: 800;
-      overflow-wrap: anywhere;
-    }
-
-    .stat-label {
-      margin-top: 4px;
-      color: var(--muted);
-      font-size: 0.65rem;
-      font-weight: 700;
-      line-height: 1.3;
-      text-transform: uppercase;
     }
 
     button {
@@ -187,6 +154,18 @@
       color: white;
     }
 
+    .icon-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 38px;
+      height: 38px;
+      padding: 0;
+      font-size: 1.15rem;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+
     .field {
       width: 100%;
       padding: 8px;
@@ -202,22 +181,42 @@
       resize: vertical;
     }
 
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      margin: 16px 0;
+    }
+
+    .stat {
+      min-width: 0;
+      padding: 10px 5px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      text-align: center;
+    }
+
+    .stat-value {
+      color: #60a5fa;
+      font-size: 1rem;
+      font-weight: 800;
+      overflow-wrap: anywhere;
+    }
+
+    .stat-label {
+      margin-top: 4px;
+      color: var(--muted);
+      font-size: 0.65rem;
+      font-weight: 700;
+      line-height: 1.3;
+      text-transform: uppercase;
+    }
+
     .backup-actions {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 8px;
-    }
-
-    .icon-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 38px;
-      height: 38px;
-      padding: 0;
-      font-size: 1.15rem;
-      line-height: 1;
-      flex-shrink: 0;
     }
 
     .mood-options {
@@ -238,6 +237,14 @@
     .mood-btn.selected {
       background: #172554;
       border-color: var(--primary);
+    }
+
+    .training-time {
+      color: var(--accent);
+      font-family: monospace;
+      font-size: 1.6rem;
+      font-weight: 800;
+      margin: 8px 0;
     }
 
     .timer-card {
@@ -543,10 +550,6 @@
       .exercise-actions {
         max-width: 120px;
       }
-
-      .stat-value {
-        font-size: 0.9rem;
-      }
     }
   </style>
 </head>
@@ -584,6 +587,11 @@
             <div class="stat-value" id="last-minutes">0 Min.</div>
             <div class="stat-label">Cardio-Dauer</div>
           </div>
+
+          <div class="stat">
+            <div class="stat-value" id="last-duration">–</div>
+            <div class="stat-label">Gesamtzeit</div>
+          </div>
         </div>
 
         <p class="muted">
@@ -591,12 +599,7 @@
           <span id="last-exercises"></span>
         </p>
 
-        <p
-          class="muted"
-          id="last-wellbeing"
-          style="margin-top:8px;"
-        ></p>
-
+        <p class="muted" id="last-wellbeing" style="margin-top:8px;"></p>
         <div id="last-comparison"></div>
       </div>
     </section>
@@ -620,11 +623,7 @@
       </button>
 
       <div class="backup-actions">
-        <button
-          type="button"
-          class="btn btn-outline"
-          onclick="exportBackup()"
-        >
+        <button type="button" class="btn btn-outline" onclick="exportBackup()">
           Backup exportieren
         </button>
 
@@ -694,56 +693,56 @@
           role="group"
           aria-label="Befinden vor dem Training"
         >
-          <button
-            type="button"
-            class="mood-btn"
-            data-mood="1"
-            onclick="selectMood(1)"
-            aria-label="Sehr schlecht"
-            aria-pressed="false"
-          >😫</button>
+          <button type="button" class="mood-btn" data-mood="1"
+            onclick="selectMood(1)" aria-label="Sehr schlecht"
+            aria-pressed="false">😫</button>
 
-          <button
-            type="button"
-            class="mood-btn"
-            data-mood="2"
-            onclick="selectMood(2)"
-            aria-label="Nicht so gut"
-            aria-pressed="false"
-          >😕</button>
+          <button type="button" class="mood-btn" data-mood="2"
+            onclick="selectMood(2)" aria-label="Nicht so gut"
+            aria-pressed="false">😕</button>
 
-          <button
-            type="button"
-            class="mood-btn"
-            data-mood="3"
-            onclick="selectMood(3)"
-            aria-label="Neutral"
-            aria-pressed="false"
-          >😐</button>
+          <button type="button" class="mood-btn" data-mood="3"
+            onclick="selectMood(3)" aria-label="Neutral"
+            aria-pressed="false">😐</button>
 
-          <button
-            type="button"
-            class="mood-btn"
-            data-mood="4"
-            onclick="selectMood(4)"
-            aria-label="Gut"
-            aria-pressed="false"
-          >🙂</button>
+          <button type="button" class="mood-btn" data-mood="4"
+            onclick="selectMood(4)" aria-label="Gut"
+            aria-pressed="false">🙂</button>
 
-          <button
-            type="button"
-            class="mood-btn"
-            data-mood="5"
-            onclick="selectMood(5)"
-            aria-label="Sehr gut"
-            aria-pressed="false"
-          >😄</button>
+          <button type="button" class="mood-btn" data-mood="5"
+            onclick="selectMood(5)" aria-label="Sehr gut"
+            aria-pressed="false">😄</button>
         </div>
 
         <p id="mood-label" class="muted" style="margin-top:8px;">
           Noch nichts ausgewählt
         </p>
       </div>
+    </section>
+
+    <!-- Gesamtzeit -->
+    <section class="card">
+      <h2>Trainingszeit</h2>
+
+      <div class="training-time" id="training-time">00:00:00</div>
+
+      <p class="muted" id="training-status" style="margin-bottom:12px;">
+        Training noch nicht gestartet.
+      </p>
+
+      <button
+        type="button"
+        class="btn btn-accent"
+        id="start-training-btn"
+        onclick="startTraining()"
+      >
+        Training starten
+      </button>
+
+      <p class="muted">
+        Die Zeit läuft bis zum Beenden der Einheit weiter – inklusive Pausen,
+        auch wenn die Seite geschlossen ist.
+      </p>
     </section>
 
     <!-- Pausentimer -->
@@ -762,11 +761,7 @@
           +30s
         </button>
 
-        <button
-          type="button"
-          class="btn-sm btn-danger"
-          onclick="stopTimer()"
-        >
+        <button type="button" class="btn-sm btn-danger" onclick="stopTimer()">
           Stopp
         </button>
       </div>
@@ -782,31 +777,18 @@
         Den Vergleich findest du oben unter „Letzte Einheit“.
       </p>
 
-      <button
-        type="button"
-        class="btn btn-outline"
-        onclick="closeSummary()"
-      >
+      <button type="button" class="btn btn-outline" onclick="closeSummary()">
         Neues Workout starten
       </button>
     </section>
 
-    <!-- Aktuelles Workout -->
     <div id="workout-list"></div>
 
-    <button
-      type="button"
-      class="btn btn-outline"
-      onclick="openExerciseModal()"
-    >
+    <button type="button" class="btn btn-outline" onclick="openExerciseModal()">
       + Übung hinzufügen
     </button>
 
-    <button
-      type="button"
-      class="btn btn-accent"
-      onclick="finishWorkout()"
-    >
+    <button type="button" class="btn btn-accent" onclick="finishWorkout()">
       Workout beenden &amp; auswerten
     </button>
   </main>
@@ -835,11 +817,7 @@
 
       <div class="modal-list" id="modal-list"></div>
 
-      <button
-        type="button"
-        class="btn btn-outline"
-        onclick="closeExerciseModal()"
-      >
+      <button type="button" class="btn btn-outline" onclick="closeExerciseModal()">
         Schließen
       </button>
     </div>
@@ -950,48 +928,46 @@
       { id: 'ba7', name: 'Plank (Unterarmstütz)', cat: 'Bauch' }
     ];
 
-    // Für einige Übungen gibt es spezielle Hinweise.
-    // Bei den anderen werden allgemeine Hinweise angezeigt.
     const exerciseTips = {
       warm1: 'Beginne langsam und erhöhe das Tempo schrittweise. Blick nach vorn, aufrecht gehen und die Sicherheitsvorrichtung des Laufbands benutzen.',
       warm2: 'Starte mit einem ruhigen Tempo und steigere es schrittweise. Achte auf einen gleichmäßigen Schritt und nutze die Sicherheitsvorrichtung.',
       warm3: 'Stelle den Sattel so ein, dass das Knie am tiefsten Punkt leicht gebeugt bleibt. Trete gleichmäßig und beginne mit geringem Widerstand.',
-      warm4: 'Stehe aufrecht, halte die Füße auf den Pedalen und bewege Arme und Beine gleichmäßig. Beginne mit leichtem Widerstand.',
-      warm5: 'Drücke zuerst mit den Beinen, führe dann den Oberkörper und die Arme mit. Kehre kontrolliert zurück und halte den Rücken stabil.',
+      warm4: 'Stehe aufrecht, halte die Füße auf den Pedalen und bewege Arme und Beine gleichmäßig.',
+      warm5: 'Drücke zuerst mit den Beinen, führe dann den Oberkörper und die Arme mit. Kehre kontrolliert zurück.',
       warm6: 'Beginne langsam und halte den Oberkörper aufrecht. Nutze die Griffe bei Bedarf zur Balance.',
-      warm7: 'Stelle den Sitz passend ein und bewege Arme und Beine gleichmäßig. Beginne locker und steigere die Intensität schrittweise.',
+      warm7: 'Stelle den Sitz passend ein und bewege Arme und Beine gleichmäßig. Beginne locker.',
 
-      b1: 'Füße stabil aufstellen und Schulterblätter auf der Bank halten. Die Stange kontrolliert absenken und ohne Abprallen drücken. Bei schweren Sätzen eine Sicherung nutzen.',
+      b1: 'Füße stabil aufstellen und Schulterblätter auf der Bank halten. Die Stange kontrolliert absenken. Bei schweren Sätzen eine Sicherung nutzen.',
       b2: 'Sitz und Griffe passend einstellen. Rücken an der Lehne halten und die Griffe kontrolliert drücken und zurückführen.',
 
-      r1: 'Aufrecht sitzen und die Stange kontrolliert Richtung obere Brust ziehen. Schultern nicht hochziehen und den Oberkörper nicht stark nach hinten werfen.',
-      r2: 'Aufrecht sitzen, den Griff kontrolliert zur oberen Brust ziehen und langsam zurückführen. Nicht mit Schwung arbeiten.',
+      r1: 'Aufrecht sitzen und die Stange kontrolliert Richtung obere Brust ziehen. Schultern nicht hochziehen.',
+      r2: 'Aufrecht sitzen, den Griff kontrolliert zur oberen Brust ziehen und langsam zurückführen.',
       r3: 'Sitz und Bruststütze einstellen. Brust an der Stütze halten und die Griffe kontrolliert zum Körper ziehen.',
-      r5: 'Aufrecht sitzen, den Rumpf stabil halten und den Griff kontrolliert zum Körper ziehen. Nicht stark mit dem Oberkörper schwingen.',
+      r5: 'Aufrecht sitzen, den Rumpf stabil halten und den Griff kontrolliert zum Körper ziehen.',
       r7: 'Stange nah am Körper führen, Rumpf anspannen und aus Beinen und Hüfte aufrichten. Technik mit leichtem Gewicht oder einer Fachperson üben.',
-      r8: 'Stand passend zur geführten Stangenbahn wählen. Rumpf stabil halten und die Bewegung kontrolliert aus Hüfte und Beinen ausführen.',
+      r8: 'Stand passend zur geführten Stangenbahn wählen. Rumpf stabil halten und die Bewegung kontrolliert ausführen.',
 
-      be1: 'Rücken und Becken an der Lehne halten, Füße stabil aufsetzen und die Knie in Richtung der Fußspitzen führen. Nur so tief gehen, wie die Position stabil bleibt.',
-      be2: 'Sitz passend einstellen. Rücken an der Lehne halten, Füße stabil aufsetzen und die Bewegung kontrolliert ausführen.',
-      be12: 'Füße stabil aufstellen, Rumpf anspannen und Knie in Richtung der Fußspitzen führen. Nur so tief gehen, wie du stabil und schmerzfrei bleibst.',
+      be1: 'Rücken und Becken an der Lehne halten, Füße stabil aufsetzen und die Knie in Richtung der Fußspitzen führen.',
+      be2: 'Sitz passend einstellen. Rücken an der Lehne halten und die Bewegung kontrolliert ausführen.',
+      be12: 'Füße stabil aufstellen, Rumpf anspannen und Knie in Richtung der Fußspitzen führen.',
       be13: 'Stand passend zur geführten Stangenbahn wählen. Rumpf stabil halten und die Bewegung kontrolliert ausführen.',
-      be15: 'Knie leicht beugen, Hüfte nach hinten schieben und das Gewicht nah am Körper führen. Rücken stabil halten und kontrolliert aufrichten.',
+      be15: 'Knie leicht beugen, Hüfte nach hinten schieben und das Gewicht nah am Körper führen.',
 
-      s5: 'Mit leichtem Gewicht beginnen. Arme kontrolliert seitlich anheben und absenken, ohne Schwung aus dem Oberkörper.',
-      s6: 'Mit leichtem Widerstand beginnen und den Arm kontrolliert seitlich anheben. Den Oberkörper möglichst ruhig halten.',
-      s7: 'Mit leichtem Gewicht beginnen. Arme kontrolliert seitlich anheben und absenken, ohne Schwung aus dem Oberkörper.',
+      s5: 'Mit leichtem Gewicht beginnen. Arme kontrolliert seitlich anheben und absenken.',
+      s6: 'Mit leichtem Widerstand beginnen und den Arm kontrolliert seitlich anheben.',
+      s7: 'Mit leichtem Gewicht beginnen. Arme kontrolliert seitlich anheben und absenken.',
 
-      ba7: 'Unterarme unter den Schultern platzieren, Bauch und Gesäß anspannen und ruhig weiteratmen. Beende den Satz, bevor die Haltung deutlich nachgibt.'
+      ba7: 'Unterarme unter den Schultern platzieren, Bauch und Gesäß anspannen und ruhig weiteratmen.'
     };
 
     const categoryTips = {
-      Brust: 'Stelle Bank oder Gerät passend ein. Bewege das Gewicht kontrolliert und wähle einen schmerzfreien Bewegungsbereich. Vermeide Schwung.',
-      Rücken: 'Halte den Rumpf stabil und bewege das Gewicht kontrolliert. Beginne leicht und vermeide starkes Schwungholen.',
-      Beine: 'Stelle das Gerät passend ein und achte auf einen stabilen Stand beziehungsweise Sitz. Bewege das Gewicht kontrolliert.',
-      Schultern: 'Beginne mit leichtem Gewicht und bewege die Arme kontrolliert. Vermeide Schwung und einen schmerzhaften Bewegungsbereich.',
-      Arme: 'Halte den Oberkörper möglichst ruhig und bewege das Gewicht kontrolliert. Vermeide Schwung.',
-      Bauch: 'Spanne den Rumpf an und atme ruhig weiter. Führe die Bewegung kontrolliert und ohne Schwung aus.',
-      Aufwärmen: 'Beginne mit niedriger Intensität und steigere dich schrittweise. Stelle das Gerät passend ein.'
+      Brust: 'Stelle Bank oder Gerät passend ein. Bewege das Gewicht kontrolliert und wähle einen schmerzfreien Bewegungsbereich.',
+      Rücken: 'Halte den Rumpf stabil und bewege das Gewicht kontrolliert. Beginne leicht.',
+      Beine: 'Stelle das Gerät passend ein und achte auf einen stabilen Stand beziehungsweise Sitz.',
+      Schultern: 'Beginne mit leichtem Gewicht und bewege die Arme kontrolliert.',
+      Arme: 'Halte den Oberkörper möglichst ruhig und bewege das Gewicht kontrolliert.',
+      Bauch: 'Spanne den Rumpf an und atme ruhig weiter. Führe die Bewegung kontrolliert aus.',
+      Aufwärmen: 'Beginne mit niedriger Intensität und steigere dich schrittweise.'
     };
 
     const KEYS = {
@@ -999,7 +975,8 @@
       notes: 'gym_notes',
       last: 'gym_last_workout',
       history: 'gym_workout_history',
-      preWorkout: 'gym_pre_workout'
+      preWorkout: 'gym_pre_workout',
+      trainingStart: 'gym_training_start'
     };
 
     const moodOptions = {
@@ -1016,12 +993,14 @@
     let legacyLastWorkout = null;
     let preWorkout = { bodyWeight: '', mood: null };
 
+    // Zeitpunkt als Millisekunden seit 1970 oder null.
+    let trainingStart = null;
+
     let stateReadable = true;
     let historyReadable = true;
     let timerInterval = null;
     let timerEndTime = null;
 
-    // Diese Ansichtszustände gelten während der aktuellen Nutzung.
     const collapsedExercises = new WeakMap();
     const openExerciseInfo = new WeakMap();
     const openExerciseNotes = new WeakMap();
@@ -1077,6 +1056,15 @@
       return validWeight && validMood;
     }
 
+    function validTrainingStart(value) {
+      return value === null ||
+        (
+          typeof value === 'number' &&
+          Number.isFinite(value) &&
+          value > 0
+        );
+    }
+
     function readStoredJSON(key, fallback) {
       const value = localStorage.getItem(key);
       return value === null ? fallback : JSON.parse(value);
@@ -1118,7 +1106,6 @@
           if (!validExercises(savedWorkout)) {
             throw new Error('Ungültiges Workout');
           }
-
           activeWorkout = savedWorkout;
         }
 
@@ -1127,7 +1114,6 @@
         if (!isObject(savedNotes)) {
           throw new Error('Ungültige Notizen');
         }
-
         notesData = savedNotes;
 
         const savedPreWorkout = readStoredJSON(KEYS.preWorkout, null);
@@ -1136,9 +1122,15 @@
           if (!validPreWorkout(savedPreWorkout)) {
             throw new Error('Ungültige Angaben vor dem Training');
           }
-
           preWorkout = savedPreWorkout;
         }
+
+        const savedStart = readStoredJSON(KEYS.trainingStart, null);
+
+        if (!validTrainingStart(savedStart)) {
+          throw new Error('Ungültige Trainingsstartzeit');
+        }
+        trainingStart = savedStart;
       } catch (error) {
         console.error('Aktuelle Daten konnten nicht gelesen werden:', error);
         stateReadable = false;
@@ -1174,9 +1166,18 @@
       }
 
       renderPreWorkout();
+      renderTrainingClock();
       renderLastWorkout();
       renderHistory();
       renderWorkout();
+
+      setInterval(renderTrainingClock, 1000);
+
+      document.addEventListener('visibilitychange', () => {
+        if (!document.hidden) {
+          renderTrainingClock();
+        }
+      });
     }
 
     function saveState() {
@@ -1216,19 +1217,6 @@
       });
     }
 
-    function formatSignedDifference(current, previous) {
-      const difference = numberValue(current) - numberValue(previous);
-      const rounded = Math.round(difference * 100) / 100;
-
-      if (rounded === 0) return '±0';
-
-      const formatted = Math.abs(rounded).toLocaleString('de-DE', {
-        maximumFractionDigits: 2
-      });
-
-      return rounded > 0 ? `+${formatted}` : `−${formatted}`;
-    }
-
     function formatDate(value) {
       const date = new Date(value);
 
@@ -1240,6 +1228,40 @@
         dateStyle: 'medium',
         timeStyle: 'short'
       });
+    }
+
+    function formatDuration(seconds) {
+      if (
+        typeof seconds !== 'number' ||
+        !Number.isFinite(seconds) ||
+        seconds < 0
+      ) {
+        return 'Nicht erfasst';
+      }
+
+      const total = Math.floor(seconds);
+      const hours = Math.floor(total / 3600);
+      const minutes = Math.floor((total % 3600) / 60);
+      const remainingSeconds = total % 60;
+
+      return [
+        String(hours).padStart(2, '0'),
+        String(minutes).padStart(2, '0'),
+        String(remainingSeconds).padStart(2, '0')
+      ].join(':');
+    }
+
+    function formatSignedDifference(current, previous) {
+      const difference = numberValue(current) - numberValue(previous);
+      const rounded = Math.round(difference * 100) / 100;
+
+      if (rounded === 0) return '±0';
+
+      const formatted = Math.abs(rounded).toLocaleString('de-DE', {
+        maximumFractionDigits: 2
+      });
+
+      return rounded > 0 ? `+${formatted}` : `−${formatted}`;
     }
 
     function toggleBodyMind() {
@@ -1287,6 +1309,64 @@
       preWorkout.mood = preWorkout.mood === value ? null : value;
       saveState();
       renderPreWorkout();
+    }
+
+    /*
+      Gesamtzeit:
+      Es wird der Startzeitpunkt gespeichert. Dadurch bleibt die Zeit
+      auch nach dem Schließen und erneuten Öffnen der Seite erhalten.
+    */
+    function startTraining() {
+      if (!stateReadable) {
+        alert('Der Start kann nicht gespeichert werden. Bitte prüfe deine Daten.');
+        return;
+      }
+
+      if (trainingStart !== null) {
+        return;
+      }
+
+      const start = Date.now();
+
+      try {
+        localStorage.setItem(KEYS.trainingStart, JSON.stringify(start));
+      } catch (error) {
+        console.error('Trainingsstart konnte nicht gespeichert werden:', error);
+
+        alert(
+          'Das Training konnte nicht gestartet werden, weil die Startzeit ' +
+          'nicht gespeichert werden konnte.'
+        );
+        return;
+      }
+
+      trainingStart = start;
+      closeSummary();
+      renderTrainingClock();
+    }
+
+    function renderTrainingClock() {
+      const display = document.getElementById('training-time');
+      const status = document.getElementById('training-status');
+      const button = document.getElementById('start-training-btn');
+
+      if (trainingStart === null) {
+        display.textContent = '00:00:00';
+        status.textContent = 'Training noch nicht gestartet.';
+        button.disabled = false;
+        button.textContent = 'Training starten';
+        return;
+      }
+
+      const elapsed = Math.max(
+        0,
+        Math.floor((Date.now() - trainingStart) / 1000)
+      );
+
+      display.textContent = formatDuration(elapsed);
+      status.textContent = `Gestartet: ${formatDate(trainingStart)}`;
+      button.disabled = true;
+      button.textContent = 'Training läuft';
     }
 
     function calculateExerciseStats(exercise) {
@@ -1430,7 +1510,6 @@
         box.appendChild(makeComparisonLine(
           'Noch keine vorherige Einheit für einen Vergleich vorhanden.'
         ));
-
         target.appendChild(box);
         return;
       }
@@ -1457,14 +1536,19 @@
         `(${formatSignedDifference(current.totalMinutes, previous.totalMinutes)} Min.)`
       ));
 
+      box.appendChild(makeComparisonLine(
+        `Gesamtzeit: ${formatDuration(current.durationSeconds)} ` +
+        `gegenüber ${formatDuration(previous.durationSeconds)}`
+      ));
+
       const currentExercises = aggregateExerciseDetails(current);
       const previousExercises = aggregateExerciseDetails(previous);
       let matches = 0;
 
       currentExercises.forEach((exercise, key) => {
         const old = previousExercises.get(key);
-
         if (!old) return;
+
         matches++;
 
         if (exercise.cardio) {
@@ -1521,6 +1605,9 @@
 
       document.getElementById('last-minutes').textContent =
         `${formatNumber(summary.totalMinutes)} Min.`;
+
+      document.getElementById('last-duration').textContent =
+        formatDuration(summary.durationSeconds);
 
       const names = getExerciseNames(summary);
 
@@ -1580,7 +1667,8 @@
         stats.textContent =
           `${formatNumber(workout.totalWeight)} kg bewegt · ` +
           `${formatNumber(workout.completedSets)} Einträge · ` +
-          `${formatNumber(workout.totalMinutes)} Min. Cardio`;
+          `${formatNumber(workout.totalMinutes)} Min. Cardio · ` +
+          `Gesamtzeit: ${formatDuration(workout.durationSeconds)}`;
 
         details.append(heading, stats);
 
@@ -1965,12 +2053,10 @@
           deleteButton.type = 'button';
           deleteButton.className = 'delete-set-btn';
           deleteButton.textContent = '✕';
-
           deleteButton.setAttribute(
             'aria-label',
             `Eintrag ${setIndex + 1} löschen`
           );
-
           deleteButton.onclick = () => deleteSet(exerciseIndex, setIndex);
 
           row.append(number, firstInput, secondInput, checkButton, deleteButton);
@@ -2294,10 +2380,38 @@
         return;
       }
 
+      if (trainingStart === null) {
+        const confirmed = confirm(
+          'Du hast das Training nicht gestartet. ' +
+          'Die Einheit wird ohne Gesamtzeit gespeichert.\n\n' +
+          'Trotzdem beenden?'
+        );
+
+        if (!confirmed) return;
+      }
+
+      const endTime = Date.now();
+
+      if (trainingStart !== null && endTime < trainingStart) {
+        alert(
+          'Die Startzeit liegt in der Zukunft. Bitte prüfe die Uhrzeit ' +
+          'deines Geräts, bevor du das Training beendest.'
+        );
+        return;
+      }
+
+      const durationSeconds = trainingStart === null
+        ? null
+        : Math.floor((endTime - trainingStart) / 1000);
+
       const weightValue = preWorkout.bodyWeight;
 
       const workout = {
-        date: new Date().toISOString(),
+        date: new Date(endTime).toISOString(),
+        startedAt: trainingStart === null
+          ? null
+          : new Date(trainingStart).toISOString(),
+        durationSeconds,
         totalWeight,
         totalMinutes,
         completedSets,
@@ -2311,15 +2425,15 @@
       const newHistory = [...workoutHistory, workout];
 
       try {
-        // Verlauf zuerst speichern; erst danach Haken zurücksetzen.
+        // Erst den Verlauf speichern; bei einem Fehler bleibt alles offen.
         localStorage.setItem(KEYS.history, JSON.stringify(newHistory));
       } catch (error) {
         console.error('Einheit konnte nicht gespeichert werden:', error);
 
         alert(
           'Die Einheit konnte nicht im Verlauf gespeichert werden. ' +
-          'Die Haken bleiben erhalten. Prüfe den Speicherplatz und ' +
-          'exportiere, falls möglich, ein Backup.'
+          'Die Haken und die laufende Zeit bleiben erhalten. ' +
+          'Prüfe den Speicherplatz und exportiere, falls möglich, ein Backup.'
         );
         return;
       }
@@ -2335,13 +2449,29 @@
       preWorkout = { bodyWeight: '', mood: null };
       const activeSaved = saveState();
 
+      // Die Startzeit erst nach erfolgreichem Speichern der Einheit entfernen.
+      try {
+        localStorage.removeItem(KEYS.trainingStart);
+        trainingStart = null;
+      } catch (error) {
+        console.error('Startzeit konnte nicht zurückgesetzt werden:', error);
+
+        alert(
+          'Die Einheit wurde gespeichert, aber die Trainingszeit konnte ' +
+          'nicht dauerhaft zurückgesetzt werden. Bitte prüfe den Timer ' +
+          'nach dem erneuten Öffnen.'
+        );
+      }
+
       stopTimer();
+      renderTrainingClock();
       renderPreWorkout();
       renderLastWorkout();
       renderHistory();
       renderWorkout();
 
       document.getElementById('summary-text').textContent =
+        `Gesamtzeit: ${formatDuration(durationSeconds)} · ` +
         `${formatNumber(totalWeight)} kg bewegt · ` +
         `${formatNumber(totalMinutes)} Min. Cardio · ` +
         `${formatNumber(completedSets)} erledigte Einträge`;
@@ -2381,7 +2511,8 @@
         notesData,
         workoutHistory,
         legacyLastWorkout,
-        preWorkout
+        preWorkout,
+        trainingStart
       };
 
       try {
@@ -2429,6 +2560,10 @@
             backup.preWorkout !== undefined &&
             !validPreWorkout(backup.preWorkout)
           ) ||
+          (
+            backup.trainingStart !== undefined &&
+            !validTrainingStart(backup.trainingStart)
+          ) ||
           !(
             backup.legacyLastWorkout === null ||
             isObject(backup.legacyLastWorkout)
@@ -2439,23 +2574,29 @@
 
         const confirmed = confirm(
           'Das Backup ersetzt den aktuellen Trainingsverlauf, das aktuelle ' +
-          'Workout und die Notizen auf diesem Gerät.\n\n' +
+          'Workout, die Notizen und die laufende Trainingszeit auf diesem Gerät.\n\n' +
           'Exportiere vorher ein Backup, wenn du die aktuellen Daten behalten ' +
           'möchtest.\n\nJetzt ersetzen?'
         );
 
         if (!confirmed) return;
 
+        // Ältere Backups haben noch keine Startzeit.
         const importedPreWorkout = backup.preWorkout ?? {
           bodyWeight: '',
           mood: null
         };
+
+        const importedStart = backup.trainingStart ?? null;
 
         const updates = {
           [KEYS.workout]: JSON.stringify(backup.activeWorkout),
           [KEYS.notes]: JSON.stringify(backup.notesData),
           [KEYS.history]: JSON.stringify(backup.workoutHistory),
           [KEYS.preWorkout]: JSON.stringify(importedPreWorkout),
+          [KEYS.trainingStart]: importedStart === null
+            ? null
+            : JSON.stringify(importedStart),
           [KEYS.last]: backup.legacyLastWorkout === null
             ? null
             : JSON.stringify(backup.legacyLastWorkout)
@@ -2502,12 +2643,14 @@
         workoutHistory = backup.workoutHistory;
         legacyLastWorkout = backup.legacyLastWorkout;
         preWorkout = importedPreWorkout;
+        trainingStart = importedStart;
         historyReadable = true;
         stateReadable = true;
 
         stopTimer();
         closeSummary();
         renderPreWorkout();
+        renderTrainingClock();
         renderWorkout();
         renderLastWorkout();
         renderHistory();
