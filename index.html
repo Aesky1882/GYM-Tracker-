@@ -5,7 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#0f172a">
   <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 
   <title>Gym Tracker Pro</title>
 
@@ -43,10 +42,10 @@
       position: sticky;
       top: 0;
       z-index: 10;
-      padding: 16px;
       background: #182238;
-      border-bottom: 1px solid var(--card-border);
+      padding: 16px;
       text-align: center;
+      border-bottom: 1px solid var(--card-border);
     }
 
     header h1 {
@@ -89,10 +88,10 @@
     }
 
     .last-workout-empty {
-      margin-top: 10px;
       color: var(--text-muted);
       font-size: 0.9rem;
       line-height: 1.5;
+      margin-top: 10px;
     }
 
     .last-workout-stats {
@@ -104,10 +103,10 @@
 
     .last-workout-stat {
       min-width: 0;
-      padding: 10px 6px;
       background: var(--bg);
       border: 1px solid var(--card-border);
       border-radius: 8px;
+      padding: 10px 6px;
       text-align: center;
     }
 
@@ -119,11 +118,11 @@
     }
 
     .last-workout-stat-label {
-      margin-top: 4px;
       color: var(--text-muted);
       font-size: 0.65rem;
       font-weight: 700;
       line-height: 1.3;
+      margin-top: 4px;
       text-transform: uppercase;
     }
 
@@ -138,18 +137,18 @@
       color: var(--text);
     }
 
-    /* Pausen-Timer */
+    /* Pausentimer */
 
     .timer-card {
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 8px;
-      padding: 12px 16px;
-      margin-bottom: 16px;
       background: #172554;
       border: 1px solid var(--primary);
       border-radius: 12px;
+      padding: 12px 16px;
+      margin-bottom: 16px;
     }
 
     .timer-label {
@@ -174,11 +173,11 @@
     /* Übungskarten */
 
     .exercise-card {
-      padding: 16px;
-      margin-bottom: 16px;
       background: var(--card-bg);
       border: 1px solid var(--card-border);
       border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 16px;
     }
 
     .exercise-header {
@@ -203,13 +202,13 @@
 
     .notes-box {
       width: 100%;
-      padding: 8px;
-      margin-bottom: 12px;
       background: var(--bg);
       border: 1px solid var(--card-border);
       border-radius: 6px;
       color: var(--text);
-      font-size: 0.9rem;
+      padding: 8px;
+      margin-bottom: 12px;
+      font-size: 1rem;
       resize: vertical;
     }
 
@@ -235,11 +234,11 @@
     .set-row input {
       width: 100%;
       min-width: 0;
-      padding: 8px 4px;
       background: var(--bg);
       border: 1px solid var(--card-border);
       border-radius: 6px;
       color: white;
+      padding: 8px 4px;
       font-size: 1rem;
       text-align: center;
     }
@@ -257,9 +256,9 @@
       width: 34px;
       height: 34px;
       margin: 0 auto;
-      background: transparent;
       border: 2px solid var(--card-border);
       border-radius: 50%;
+      background: transparent;
       color: transparent;
       cursor: pointer;
       font-weight: bold;
@@ -283,9 +282,9 @@
       display: flex;
       justify-content: space-between;
       gap: 8px;
+      border-top: 1px dashed var(--card-border);
       padding-top: 10px;
       margin-top: 10px;
-      border-top: 1px dashed var(--card-border);
       color: var(--text-muted);
       font-size: 0.85rem;
     }
@@ -359,8 +358,8 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 16px;
       background: rgba(0, 0, 0, 0.8);
+      padding: 16px;
     }
 
     .modal-body {
@@ -369,10 +368,10 @@
       width: 100%;
       max-width: 500px;
       max-height: 80vh;
-      padding: 16px;
       background: var(--card-bg);
       border: 1px solid var(--card-border);
       border-radius: 12px;
+      padding: 16px;
     }
 
     .modal-list {
@@ -403,14 +402,14 @@
       color: var(--text-muted);
     }
 
-    /* Workout-Auswertung */
+    /* Auswertung */
 
     .summary-card {
-      padding: 16px;
-      margin-bottom: 16px;
       background: var(--card-bg);
       border: 1px solid var(--accent);
       border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 16px;
       text-align: center;
     }
 
@@ -434,13 +433,6 @@
     .stat-lbl {
       color: var(--text-muted);
       font-size: 0.75rem;
-    }
-
-    .summary-hint {
-      margin-bottom: 12px;
-      color: var(--text-muted);
-      font-size: 0.75rem;
-      line-height: 1.4;
     }
 
     @media (max-width: 380px) {
@@ -529,7 +521,7 @@
       </div>
     </section>
 
-    <!-- Pausen-Timer -->
+    <!-- Pausentimer -->
     <div
       class="timer-card"
       id="timer-banner"
@@ -567,7 +559,7 @@
       </div>
     </div>
 
-    <!-- Auswertung des aktuellen Workouts -->
+    <!-- Auswertung des gerade beendeten Workouts -->
     <section
       class="summary-card"
       id="summary-box"
@@ -652,8 +644,6 @@
 
   <script>
     /*
-      Übungskatalog
-
       Bei Kraftübungen:
       w = Gewicht in kg
       r = Wiederholungen
@@ -767,10 +757,8 @@
     }
 
     function makeExercise(id, sets) {
-      const exercise = getExerciseById(id);
-
       return {
-        ...exercise,
+        ...getExerciseById(id),
         sets
       };
     }
@@ -872,7 +860,6 @@
 
     function nonNegativeNumber(value) {
       const number = Number(value);
-
       return Number.isFinite(number) ? Math.max(0, number) : 0;
     }
 
@@ -1014,6 +1001,7 @@
         notes.placeholder = exercise.cardio
           ? 'Notizen, z.B. Geschwindigkeit oder Widerstand...'
           : 'Geräteeinstellung / Notizen, z.B. Sitz Stufe 4...';
+
         notes.value = notesData[exercise.id] || '';
         notes.setAttribute('aria-label', `Notizen für ${exercise.name}`);
         notes.oninput = () => updateNote(exercise.id, notes.value);
@@ -1032,7 +1020,7 @@
 
         card.append(header, notes, setsHead);
 
-        // Einzelne Sätze oder Cardio-Einträge
+        // Sätze oder Cardio-Einträge
         exercise.sets.forEach((set, setIndex) => {
           const row = document.createElement('div');
           row.className = 'set-row';
@@ -1054,6 +1042,7 @@
               ? `Minuten für Eintrag ${setIndex + 1}`
               : `Gewicht für Satz ${setIndex + 1}`
           );
+
           firstInput.oninput = () => {
             updateSet(
               exerciseIndex,
@@ -1077,6 +1066,7 @@
               ? `Kilometer für Eintrag ${setIndex + 1}`
               : `Wiederholungen für Satz ${setIndex + 1}`
           );
+
           secondInput.oninput = () => {
             updateSet(
               exerciseIndex,
@@ -1092,27 +1082,36 @@
           checkButton.className =
             `check-btn${set.done ? ' done' : ''}`;
           checkButton.textContent = '✓';
+
           checkButton.setAttribute(
             'aria-label',
             set.done
               ? `Eintrag ${setIndex + 1} als offen markieren`
               : `Eintrag ${setIndex + 1} als erledigt markieren`
           );
+
           checkButton.setAttribute(
             'aria-pressed',
             String(Boolean(set.done))
           );
-          checkButton.onclick = () => toggleSet(exerciseIndex, setIndex);
+
+          checkButton.onclick = () => {
+            toggleSet(exerciseIndex, setIndex);
+          };
 
           const deleteButton = document.createElement('button');
           deleteButton.type = 'button';
           deleteButton.className = 'delete-set-btn';
           deleteButton.textContent = '✕';
+
           deleteButton.setAttribute(
             'aria-label',
             `Eintrag ${setIndex + 1} löschen`
           );
-          deleteButton.onclick = () => deleteSet(exerciseIndex, setIndex);
+
+          deleteButton.onclick = () => {
+            deleteSet(exerciseIndex, setIndex);
+          };
 
           row.append(
             number,
@@ -1192,9 +1191,9 @@
 
       set.done = !wasDone;
 
-      // Der Pausen-Timer startet nur nach Kraftsätzen,
-      // nicht nach einem Cardio-Eintrag.
-      if (!wasDone && !exercise.cardio) {
+      // Der Timer startet nach Kraftsätzen und Cardio-Einträgen.
+      // Wenn ein Haken entfernt wird, startet kein neuer Timer.
+      if (!wasDone) {
         startTimer(90);
       }
 
@@ -1423,6 +1422,7 @@
         return;
       }
 
+      // Zusammenfassung erstellen, bevor die Haken zurückgesetzt werden.
       const summary = {
         date: new Date().toISOString(),
         totalWeight,
@@ -1437,7 +1437,11 @@
           JSON.stringify(summary)
         );
       } catch (error) {
-        console.error('Letzte Einheit konnte nicht gespeichert werden:', error);
+        console.error(
+          'Letzte Einheit konnte nicht gespeichert werden:',
+          error
+        );
+
         warnStorageFailure();
       }
 
@@ -1452,17 +1456,8 @@
 
       document.getElementById('summary-box').style.display = 'block';
 
-      window.scrollTo({
-        top: 0,
-        behavior: 'smooth'
-      });
-    }
-
-    function closeSummary() {
-      document.getElementById('summary-box').style.display = 'none';
-
-      // Übungen und Werte bleiben als Vorlage erhalten.
-      // Die Erledigt-Markierungen werden zurückgesetzt.
+      // Alle Haken zurücksetzen.
+      // Übungen, Gewichte, Wiederholungen, Cardio-Werte und Notizen bleiben.
       activeWorkout.forEach(exercise => {
         exercise.sets.forEach(set => {
           set.done = false;
@@ -1471,6 +1466,15 @@
 
       saveState();
       renderWorkout();
+
+      window.scrollTo({
+        top: 0,
+        behavior: 'smooth'
+      });
+    }
+
+    function closeSummary() {
+      document.getElementById('summary-box').style.display = 'none';
     }
 
     init();
