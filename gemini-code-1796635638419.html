@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0f172a">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
+  <title>Gym Tracker Pro</title>
+
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card-bg: #1e293b;
+      --card-border: #334155;
+      --primary: #3b82f6;
+      --accent: #22c55e;
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --danger: #ef4444;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family:
+        -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        Roboto,
+        sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      padding-bottom: 80px;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      padding: 16px;
+      background: #182238;
+      border-bottom: 1px solid var(--card-border);
+      text-align: center;
+    }
+
+    header h1 {
+      color: var(--primary);
+      font-size: 1.25rem;
+      font-weight: 700;
+    }
+
+    .container {
+      max-width: 600px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    /* Letzte Einheit */
+
+    .last-workout-card {
+      background: var(--card-bg);
+      border: 1px solid var(--primary);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+
+    .last-workout-heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .last-workout-heading h2 {
+      font-size: 1.1rem;
+    }
+
+    .last-workout-date {
+      color: var(--text-muted);
+      font-size: 0.8rem;
+      text-align: right;
+    }
+
+    .last-workout-empty {
+      margin-top: 10px;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      line-height: 1.5;
+    }
+
+    .last-workout-stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      margin: 16px 0;
+    }
+
+    .last-workout-stat {
+      min-width: 0;
+      padding: 10px 6px;
+      background: var(--bg);
+      border: 1px solid var(--card-border);
+      border-radius: 8px;
+      text-align: center;
+    }
+
+    .last-workout-stat-value {
+      color: #60a5fa;
+      font-size: 1.05rem;
+      font-weight: 800;
+      overflow-wrap: anywhere;
+    }
+
+    .last-workout-stat-label {
+      margin-top: 4px;
+      color: var(--text-muted);
+      font-size: 0.65rem;
+      font-weight: 700;
+      line-height: 1.3;
+      text-transform: uppercase;
+    }
+
+    .last-workout-exercises {
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      line-height: 1.5;
+      overflow-wrap: anywhere;
+    }
+
+    .last-workout-exercises strong {
+      color: var(--text);
+    }
+
+    /* Pausen-Timer */
+
+    .timer-card {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 16px;
+      margin-bottom: 16px;
+      background: #172554;
+      border: 1px solid var(--primary);
+      border-radius: 12px;
+    }
+
+    .timer-label {
+      color: var(--text-muted);
+      font-size: 0.75rem;
+    }
+
+    .timer-val {
+      color: #60a5fa;
+      font-family: monospace;
+      font-size: 1.5rem;
+      font-weight: 800;
+    }
+
+    .timer-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 4px;
+    }
+
+    /* Übungskarten */
+
+    .exercise-card {
+      padding: 16px;
+      margin-bottom: 16px;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+    }
+
+    .exercise-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .exercise-title {
+      font-size: 1.1rem;
+      font-weight: 600;
+    }
+
+    .exercise-cat {
+      color: var(--primary);
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .notes-box {
+      width: 100%;
+      padding: 8px;
+      margin-bottom: 12px;
+      background: var(--bg);
+      border: 1px solid var(--card-border);
+      border-radius: 6px;
+      color: var(--text);
+      font-size: 0.9rem;
+      resize: vertical;
+    }
+
+    /* Sätze und Cardio-Einträge */
+
+    .sets-head,
+    .set-row {
+      display: grid;
+      grid-template-columns: 40px minmax(0, 1fr) minmax(0, 1fr) 50px 40px;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+      text-align: center;
+    }
+
+    .sets-head {
+      color: var(--text-muted);
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .set-row input {
+      width: 100%;
+      min-width: 0;
+      padding: 8px 4px;
+      background: var(--bg);
+      border: 1px solid var(--card-border);
+      border-radius: 6px;
+      color: white;
+      font-size: 1rem;
+      text-align: center;
+    }
+
+    .set-number {
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .check-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      margin: 0 auto;
+      background: transparent;
+      border: 2px solid var(--card-border);
+      border-radius: 50%;
+      color: transparent;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .check-btn.done {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: white;
+    }
+
+    .delete-set-btn {
+      background: none;
+      border: none;
+      color: var(--danger);
+      cursor: pointer;
+      font-size: 1.1rem;
+    }
+
+    .exercise-footer {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 10px;
+      margin-top: 10px;
+      border-top: 1px dashed var(--card-border);
+      color: var(--text-muted);
+      font-size: 0.85rem;
+    }
+
+    .exercise-footer strong {
+      color: var(--text);
+    }
+
+    .empty-workout {
+      padding: 40px 20px;
+      color: var(--text-muted);
+      line-height: 1.5;
+      text-align: center;
+    }
+
+    /* Buttons */
+
+    .btn {
+      width: 100%;
+      padding: 12px;
+      margin-bottom: 8px;
+      background: var(--primary);
+      border: none;
+      border-radius: 8px;
+      color: white;
+      cursor: pointer;
+      font-weight: 700;
+    }
+
+    .btn-sm {
+      padding: 6px 12px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .btn-accent {
+      background: var(--accent);
+      color: white;
+    }
+
+    .btn-danger {
+      background: var(--danger);
+      color: white;
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 1px solid var(--card-border);
+      color: var(--text-muted);
+    }
+
+    .remove-exercise-btn {
+      flex-shrink: 0;
+      color: var(--danger);
+    }
+
+    .add-set-btn {
+      width: 100%;
+      margin-top: 6px;
+    }
+
+    /* Übungskatalog */
+
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      background: rgba(0, 0, 0, 0.8);
+    }
+
+    .modal-body {
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      max-width: 500px;
+      max-height: 80vh;
+      padding: 16px;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+    }
+
+    .modal-list {
+      overflow-y: auto;
+      margin: 12px 0;
+    }
+
+    .modal-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 10px;
+      border-bottom: 1px solid var(--card-border);
+    }
+
+    .modal-item:hover {
+      background: var(--bg);
+    }
+
+    .modal-item-category {
+      color: var(--text-muted);
+      font-size: 0.75rem;
+    }
+
+    .modal-empty {
+      padding: 10px;
+      color: var(--text-muted);
+    }
+
+    /* Workout-Auswertung */
+
+    .summary-card {
+      padding: 16px;
+      margin-bottom: 16px;
+      background: var(--card-bg);
+      border: 1px solid var(--accent);
+      border-radius: 12px;
+      text-align: center;
+    }
+
+    .summary-card h2 {
+      font-size: 1.2rem;
+    }
+
+    .summary-stats {
+      display: flex;
+      justify-content: space-around;
+      gap: 12px;
+      margin: 16px 0;
+    }
+
+    .stat-val {
+      color: var(--accent);
+      font-size: 1.4rem;
+      font-weight: 800;
+    }
+
+    .stat-lbl {
+      color: var(--text-muted);
+      font-size: 0.75rem;
+    }
+
+    @media (max-width: 380px) {
+      .sets-head,
+      .set-row {
+        grid-template-columns: 30px minmax(0, 1fr) minmax(0, 1fr) 40px 30px;
+        gap: 4px;
+      }
+
+      .timer-actions .btn-sm {
+        padding: 6px 8px;
+      }
+
+      .last-workout-stat-value {
+        font-size: 0.95rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <h1>GYM TRACKER PRO</h1>
+  </header>
+
+  <main class="container">
+
+    <!-- Zusammenfassung der letzten Einheit -->
+    <section
+      class="last-workout-card"
+      aria-labelledby="last-workout-title"
+    >
+      <div class="last-workout-heading">
+        <h2 id="last-workout-title">Letzte Einheit</h2>
+        <span class="last-workout-date" id="last-workout-date"></span>
+      </div>
+
+      <div class="last-workout-empty" id="last-workout-empty">
+        Noch
