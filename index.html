@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0f172a">
   <meta name="apple-mobile-web-app-capable" content="yes">
+
   <title>Gym Tracker Pro</title>
 
   <style>
@@ -240,11 +241,11 @@
     }
 
     .training-time {
+      margin: 8px 0;
       color: var(--accent);
       font-family: monospace;
       font-size: 1.6rem;
       font-weight: 800;
-      margin: 8px 0;
     }
 
     .timer-card {
@@ -604,47 +605,69 @@
       </div>
     </section>
 
-    <!-- Verlauf und Backup -->
+    <!-- Trainingsverlauf und Backup: einklappbar -->
     <section class="card">
-      <h2>Trainingsverlauf &amp; Backup</h2>
+      <div class="heading">
+        <h2>Trainingsverlauf &amp; Backup</h2>
 
-      <p class="muted" style="margin:8px 0 12px;">
-        Deine Einheiten werden auf diesem Gerät gespeichert.
-        Sichere sie regelmäßig als Backup.
-      </p>
+        <button
+          type="button"
+          class="btn-sm icon-btn"
+          id="history-card-toggle"
+          aria-controls="history-card-content"
+          aria-expanded="false"
+          aria-label="Trainingsverlauf und Backup aufklappen"
+          onclick="toggleSection(
+            'history-card-content',
+            'history-card-toggle',
+            'Trainingsverlauf und Backup'
+          )"
+        >▸</button>
+      </div>
 
-      <button
-        type="button"
-        class="btn btn-outline"
-        id="history-toggle"
-        onclick="toggleHistory()"
-      >
-        Verlauf anzeigen
-      </button>
-
-      <div class="backup-actions">
-        <button type="button" class="btn btn-outline" onclick="exportBackup()">
-          Backup exportieren
-        </button>
+      <div id="history-card-content" hidden>
+        <p class="muted" style="margin:12px 0;">
+          Deine Einheiten werden auf diesem Gerät gespeichert.
+          Sichere sie regelmäßig als Backup.
+        </p>
 
         <button
           type="button"
           class="btn btn-outline"
-          onclick="document.getElementById('backup-file').click()"
+          id="history-toggle"
+          onclick="toggleHistory()"
         >
-          Backup importieren
+          Verlauf anzeigen
         </button>
+
+        <div class="backup-actions">
+          <button
+            type="button"
+            class="btn btn-outline"
+            onclick="exportBackup()"
+          >
+            Backup exportieren
+          </button>
+
+          <button
+            type="button"
+            class="btn btn-outline"
+            onclick="document.getElementById('backup-file').click()"
+          >
+            Backup importieren
+          </button>
+        </div>
+
+        <input
+          type="file"
+          id="backup-file"
+          accept=".json,application/json"
+          hidden
+          onchange="importBackup(event)"
+        >
+
+        <div class="history-list" id="history-list" hidden></div>
       </div>
-
-      <input
-        type="file"
-        id="backup-file"
-        accept=".json,application/json"
-        hidden
-        onchange="importBackup(event)"
-      >
-
-      <div class="history-list" id="history-list" hidden></div>
     </section>
 
     <!-- Körper & Geist -->
@@ -659,7 +682,11 @@
           aria-controls="body-mind-content"
           aria-expanded="false"
           aria-label="Körper und Geist aufklappen"
-          onclick="toggleBodyMind()"
+          onclick="toggleSection(
+            'body-mind-content',
+            'body-mind-toggle',
+            'Körper und Geist'
+          )"
         >▸</button>
       </div>
 
@@ -782,6 +809,7 @@
       </button>
     </section>
 
+    <!-- Aktuelles Workout -->
     <div id="workout-list"></div>
 
     <button type="button" class="btn btn-outline" onclick="openExerciseModal()">
@@ -992,8 +1020,6 @@
     let workoutHistory = [];
     let legacyLastWorkout = null;
     let preWorkout = { bodyWeight: '', mood: null };
-
-    // Zeitpunkt als Millisekunden seit 1970 oder null.
     let trainingStart = null;
 
     let stateReadable = true;
@@ -1001,6 +1027,7 @@
     let timerInterval = null;
     let timerEndTime = null;
 
+    // Ansichtszustände bleiben während der aktuellen Nutzung erhalten.
     const collapsedExercises = new WeakMap();
     const openExerciseInfo = new WeakMap();
     const openExerciseNotes = new WeakMap();
@@ -1106,6 +1133,7 @@
           if (!validExercises(savedWorkout)) {
             throw new Error('Ungültiges Workout');
           }
+
           activeWorkout = savedWorkout;
         }
 
@@ -1114,6 +1142,7 @@
         if (!isObject(savedNotes)) {
           throw new Error('Ungültige Notizen');
         }
+
         notesData = savedNotes;
 
         const savedPreWorkout = readStoredJSON(KEYS.preWorkout, null);
@@ -1122,6 +1151,7 @@
           if (!validPreWorkout(savedPreWorkout)) {
             throw new Error('Ungültige Angaben vor dem Training');
           }
+
           preWorkout = savedPreWorkout;
         }
 
@@ -1130,6 +1160,7 @@
         if (!validTrainingStart(savedStart)) {
           throw new Error('Ungültige Trainingsstartzeit');
         }
+
         trainingStart = savedStart;
       } catch (error) {
         console.error('Aktuelle Daten konnten nicht gelesen werden:', error);
@@ -1264,20 +1295,18 @@
       return rounded > 0 ? `+${formatted}` : `−${formatted}`;
     }
 
-    function toggleBodyMind() {
-      const content = document.getElementById('body-mind-content');
-      const button = document.getElementById('body-mind-toggle');
-
+    // Öffnet und schließt die Karten „Verlauf“ und „Körper & Geist“.
+    function toggleSection(contentId, buttonId, label) {
+      const content = document.getElementById(contentId);
+      const button = document.getElementById(buttonId);
       const opening = content.hidden;
-      content.hidden = !opening;
 
+      content.hidden = !opening;
       button.textContent = opening ? '▾' : '▸';
       button.setAttribute('aria-expanded', String(opening));
       button.setAttribute(
         'aria-label',
-        opening
-          ? 'Körper und Geist einklappen'
-          : 'Körper und Geist aufklappen'
+        `${label} ${opening ? 'einklappen' : 'aufklappen'}`
       );
     }
 
@@ -1311,11 +1340,6 @@
       renderPreWorkout();
     }
 
-    /*
-      Gesamtzeit:
-      Es wird der Startzeitpunkt gespeichert. Dadurch bleibt die Zeit
-      auch nach dem Schließen und erneuten Öffnen der Seite erhalten.
-    */
     function startTraining() {
       if (!stateReadable) {
         alert('Der Start kann nicht gespeichert werden. Bitte prüfe deine Daten.');
@@ -1510,6 +1534,7 @@
         box.appendChild(makeComparisonLine(
           'Noch keine vorherige Einheit für einen Vergleich vorhanden.'
         ));
+
         target.appendChild(box);
         return;
       }
@@ -1664,6 +1689,7 @@
         const stats = document.createElement('p');
         stats.className = 'muted';
         stats.style.marginTop = '8px';
+
         stats.textContent =
           `${formatNumber(workout.totalWeight)} kg bewegt · ` +
           `${formatNumber(workout.completedSets)} Einträge · ` +
@@ -1948,6 +1974,7 @@
 
         const notes = document.createElement('textarea');
         notes.className = 'field';
+
         notes.placeholder = exercise.cardio
           ? 'Notizen, z. B. Geschwindigkeit oder Widerstand...'
           : 'Geräteeinstellung / Notizen, z. B. Sitz Stufe 4...';
@@ -2053,10 +2080,12 @@
           deleteButton.type = 'button';
           deleteButton.className = 'delete-set-btn';
           deleteButton.textContent = '✕';
+
           deleteButton.setAttribute(
             'aria-label',
             `Eintrag ${setIndex + 1} löschen`
           );
+
           deleteButton.onclick = () => deleteSet(exerciseIndex, setIndex);
 
           row.append(number, firstInput, secondInput, checkButton, deleteButton);
@@ -2137,6 +2166,7 @@
     function addSet(exerciseIndex) {
       const exercise = activeWorkout[exerciseIndex];
       const sets = exercise.sets;
+
       const fallback = exercise.cardio
         ? { w: 10, r: 0 }
         : { w: 0, r: 10 };
@@ -2425,7 +2455,7 @@
       const newHistory = [...workoutHistory, workout];
 
       try {
-        // Erst den Verlauf speichern; bei einem Fehler bleibt alles offen.
+        // Zuerst den Verlauf speichern; bei einem Fehler bleibt alles offen.
         localStorage.setItem(KEYS.history, JSON.stringify(newHistory));
       } catch (error) {
         console.error('Einheit konnte nicht gespeichert werden:', error);
@@ -2449,7 +2479,6 @@
       preWorkout = { bodyWeight: '', mood: null };
       const activeSaved = saveState();
 
-      // Die Startzeit erst nach erfolgreichem Speichern der Einheit entfernen.
       try {
         localStorage.removeItem(KEYS.trainingStart);
         trainingStart = null;
